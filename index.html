@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road to 9K</title>
+<meta name="claude:search" content="A motivating follower-goal page for an Instagram account, in deep red with gold and green accents. It shows the follower count with a progress ring, milestone badges with confetti, a daily pace check, a slider to try daily follower targets, a weekly momentum chart and the top posts. Also known as a goal tracker or growth scoreboard.">
+<style>
+/* VOICE: a team scoreboard, upbeat and clear
+   IDEA: a campaign tally board counting up to the goal
+   PICTURE: gold progress ring on a red field
+   COLOUR and TYPE: Labour red, gold accent, green for wins; Figtree
+   LAYOUT: red hero, then white cards in one column, two side by side on wide screens */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap');
+:root{color-scheme:light dark;--red:#C8102E;--red2:#8E0A1F;--red3:#5E0614;--gold:#FFC93C;--green:#1E9E57;
+  --bg:light-dark(#F7F3F2,#140C0D);--card:light-dark(#fff,#221618);--ink:light-dark(#1B1B1B,#F4ECEC);--muted:light-dark(#666,#B9A9AB);
+  --soft:light-dark(#FBF8F7,#2C1D20);--track:light-dark(#F3EFEE,#3A282B);--hitbg:light-dark(#E9F7EF,#123222);--missbg:light-dark(#FFF0F2,#3A1820);--pink:light-dark(#FDE7EB,#4A1E27);--pinkink:light-dark(#8E0A1F,#FFC9D2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#E01A3C 0%,var(--red) 35%,var(--red2) 75%,var(--red3) 100%);padding:clamp(24px,4vw,44px) max(5vw,18px) 28px}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.06)}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.in{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+.top{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.kick{margin:0;font-size:14px;font-weight:600;opacity:.9}
+h1{margin:6px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;font-weight:800;text-wrap:balance}
+.count{margin:14px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big{font-size:clamp(60px,12vw,112px);font-weight:800;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.unit{font-size:18px;opacity:.9}
+.ring{width:min(220px,46vw);aspect-ratio:1;flex:none}
+.ring svg{width:100%;height:100%}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 14px}
+.chip b{display:block;font-size:30px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
+.chip span{font-size:13px;opacity:.88}
+.say{margin:18px 0 0;font-size:16px;max-width:68ch}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700;font-size:14px;background:#fff;color:var(--red)}
+.pill.ok{background:var(--green);color:#fff}
+.asof{margin:10px 0 0;font-size:13px;opacity:.8}
+</style>
+<section class="hero">
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="top">
+      <div>
+        <p class="kick">@lauraharmoncork · Road to 9K</p>
+        <h1>Every follower is a step closer.</h1>
+        <p class="count"><span class="big" id="current">8,146</span><span class="unit">followers</span></p>
+      </div>
+      <div class="ring" id="ring" role="img" aria-label="Progress ring towards the follower goal"></div>
+    </div>
+    <div class="chips">
+      <div class="chip"><b id="daysLeft">—</b><span>days left</span></div>
+      <div class="chip"><b id="remaining">—</b><span>followers to go</span></div>
+      <div class="chip"><b id="needed">—</b><span>new a day needed</span></div>
+      <div class="chip"><b id="pace">—</b><span>new a day lately</span></div>
+    </div>
+    <p class="say">Goal: <b id="goalTxt">9,000 by 31 December</b>. <span class="pill" id="status">—</span></p>
+    <p class="asof" id="asof">Followers counted on 8 December 2026.</p>
+  </div>
+</section>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:22px max(3vw,14px) 30px;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,2.4vw,26px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(142,10,31,.08)}
+h2{margin:0;font-size:22px;line-height:1.2;font-weight:800}
+.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.badges{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 8px;scroll-snap-type:x mandatory}
+.badge{scroll-snap-align:start;flex:0 0 100px;border:0;background:var(--soft);border-radius:18px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;color:var(--ink);min-height:44px}
+.badge .m{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;background:var(--track);color:var(--muted)}
+.badge .l{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.badge .s{font-size:13px;color:var(--muted)}
+.badge.done{cursor:pointer}
+.badge.done .m{background:linear-gradient(145deg,var(--gold),#F29F05);color:#fff;box-shadow:0 4px 12px rgba(242,159,5,.35)}
+.badge.next{outline:2px solid var(--red)}
+.badge.next .m{background:var(--red);color:#fff;animation:pulse 1.6s ease-in-out infinite}
+.badge.goal .m{background:var(--ink);color:var(--card)}
+.badge:focus-visible{outline:3px solid var(--gold)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}50%{box-shadow:0 0 0 10px rgba(200,16,46,0)}}
+.prow{display:grid;grid-template-columns:110px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px;margin-top:14px}
+.track{height:24px;background:var(--track);border-radius:999px;overflow:hidden}
+.bar{height:100%;border-radius:999px;width:0;transition:width 1s ease-out}
+.pval{font-weight:800;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+.gap{margin:16px 0 0;font-size:15px}
+.slrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+input[type=range]{flex:1 1 220px;accent-color:var(--red);height:44px}
+input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.out{font-weight:700;font-size:16px;white-space:nowrap}
+.out b{font-size:32px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
+.res{margin-top:14px;border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;background:var(--missbg);transition:background .3s}
+.res.hit{background:var(--hitbg)}
+.res .k{font-size:13px;color:var(--muted)}
+.res .v{font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.res .v.main{color:var(--red)}.res.hit .v.main{color:var(--green)}
+.msg{margin:12px 0 0;font-weight:700;font-size:16px;color:var(--red)}.msg.hit{color:var(--green)}
+.fig{position:relative;height:260px;margin-top:12px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{fill:var(--muted);font-size:12px;font-family:inherit}
+.tt{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--track);box-shadow:0 6px 18px rgba(0,0,0,.15);border-radius:12px;padding:8px 10px;font-size:13px;white-space:nowrap}
+.hof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px}
+.post{border-radius:18px;padding:14px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.post .r{font-size:26px;line-height:1}
+.post .f{font-size:30px;font-weight:800;color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
+.post .fl,.post .meta{font-size:13px;color:var(--muted)}
+.post .cap{font-size:14px;line-height:1.4}
+.open{margin-top:auto;align-self:flex-start;padding:9px 14px;border-radius:999px;background:var(--pink);color:var(--pinkink);font-size:14px;font-weight:600;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.open:hover,.open:focus-visible{filter:brightness(.96);outline:2px solid var(--pinkink)}
+footer{max-width:1180px;margin:0 auto;padding:0 max(3vw,14px) 34px;color:var(--muted);font-size:13px}
+footer p{max-width:75ch}
+</style>
+<main>
+  <section class="card">
+    <h2>Milestones</h2>
+    <p class="sub">Gold ones are unlocked. Tap one to celebrate. Next up: <b id="nextM">—</b>, only <b id="toNext">—</b> to go.</p>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Pace check</h2>
+      <p class="sub">New followers a day (after unfollows): what the goal needs against the last <span id="paceDays">9</span> days.</p>
+      <div class="prow"><div>Needed</div><div class="track"><div class="bar" id="barNeed" style="background:var(--ink)"></div></div><div class="pval" id="valNeed">—</div></div>
+      <div class="prow"><div>Lately</div><div class="track"><div class="bar" id="barPace"></div></div><div class="pval" id="valPace">—</div></div>
+      <p class="gap" id="gapTxt"></p>
+    </section>
+
+    <section class="card">
+      <h2>What if?</h2>
+      <p class="sub">Pick a daily target of new followers and see where the account lands on the goal date.</p>
+      <div class="slrow">
+        <input type="range" id="sim" min="5" max="60" step="1" value="22" aria-label="New followers a day">
+        <div class="out"><b id="simVal">22</b> a day</div>
+      </div>
+      <div class="res" id="res">
+        <div><div class="k" id="kProj">On the goal date</div><div class="v main" id="vProj">—</div></div>
+        <div><div class="k">New followers a week</div><div class="v" id="vWeek">—</div></div>
+        <div><div class="k" id="kDiff">Short of the goal by</div><div class="v" id="vDiff">—</div></div>
+      </div>
+      <p class="msg" id="simMsg"></p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Momentum</h2>
+    <p class="sub">New Instagram follows each week (before unfollows), last 12 full weeks. The trophy marks the best week.</p>
+    <div class="fig" id="fig" role="img" aria-label="Bar chart of new follows per week for the last 12 weeks"><svg id="chart"></svg></div>
+  </section>
+
+  <section class="card">
+    <h2>Hall of fame</h2>
+    <p class="sub">The posts that brought the most followers in the 60 days to 6 December.</p>
+    <div class="hof" id="hof"></div>
+  </section>
+</main>
+<footer>
+  <p>Followers are the profile count, logged by hand. "Lately" compares the latest count with the one 9 days earlier, so unfollows are already taken off. "What if?" adds the daily number you pick, every day from today to the goal date. Weekly follows and top posts come from Meta Business Suite exports up to 6 December 2026. This page is a snapshot and is updated by hand.</p>
+</footer>
+
+<script>
+{
+const DATA = {
+  asOf: '2026-12-08', current: 8146, ref: {date: '2026-11-29', followers: 7951},
+  goals: [{target: 9000, date: '2026-12-31'}, {target: 10000, date: '2027-01-31'}, {target: 15000, date: '2027-02-28'}],
+  weekly: [['2026-09-14',179],['2026-09-21',132],['2026-09-28',97],['2026-10-05',193],['2026-10-12',81],['2026-10-19',42],['2026-10-26',237],['2026-11-02',325],['2026-11-09',138],['2026-11-16',227],['2026-11-23',476],['2026-11-30',189]],
+  top: [
+    {date:'2026-11-22',type:'Reel',cap:'We need answers! How could the HSE boss not have heard the meeting recording when it wa…',reach:56222,follows:256,topic:'Health',link:'https://www.instagram.com/reel/DgDX-fVomW7/'},
+    {date:'2026-10-28',type:'Reel',cap:'Cork people and patients deserve better! The Government launched the CUH surgical hub b…',reach:38055,follows:209,topic:'Health',link:'https://www.instagram.com/reel/DfDN8bxIZNs/'},
+    {date:'2026-11-07',type:'Reel',cap:'Who is lying and what is the truth? Last week I said the way Jennifer Kearney CUH CEO i…',reach:30559,follows:174,topic:'Health',link:'https://www.instagram.com/reel/Dfcapn8oMJn/'},
+    {date:'2026-11-03',type:'Reel',cap:'I won’t let this go! The Government must engage with the CUH CEO and conduct an indepen…',reach:16422,follows:143,topic:'Health',link:'https://www.instagram.com/reel/DfSuDR3IUg0/'},
+    {date:'2026-10-09',type:'Reel',cap:'Animals must be protected from harm and abusers should be brought to justice. What happ…',reach:15018,follows:139,topic:'Education',link:'https://www.instagram.com/reel/DeSD2MpI44p/'}
+  ]
+};
+const motion = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const fi = new Intl.NumberFormat('en-IE', {maximumFractionDigits: 0});
+const f1 = new Intl.NumberFormat('en-IE', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const dLong = new Intl.DateTimeFormat('en-IE', {day: 'numeric', month: 'long', timeZone: 'UTC'});
+const dShort = new Intl.DateTimeFormat('en-IE', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+const day = (s) => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
+const now = new Date();
+const today = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+const $ = (id) => document.getElementById(id);
+
+const paceDays = day(DATA.asOf) - day(DATA.ref.date);
+const pace = (DATA.current - DATA.ref.followers) / paceDays;
+const goal = DATA.goals.find((g) => g.target > DATA.current && day(g.date) >= today) || DATA.goals[DATA.goals.length - 1];
+const daysLeft = Math.max(0, day(goal.date) - today);
+const remaining = Math.max(0, goal.target - DATA.current);
+const needed = daysLeft > 0 ? remaining / daysLeft : remaining;
+const onTrack = DATA.current + pace * Math.max(0, day(goal.date) - day(DATA.asOf)) >= goal.target;
+
+$('daysLeft').textContent = fi.format(daysLeft);
+$('remaining').textContent = fi.format(remaining);
+$('needed').textContent = f1.format(needed);
+$('pace').textContent = f1.format(pace);
+$('paceDays').textContent = paceDays;
+$('goalTxt').textContent = fi.format(goal.target) + ' by ' + dLong.format(new Date(goal.date + 'T00:00:00Z'));
+$('asof').textContent = 'Followers counted on ' + dLong.format(new Date(DATA.asOf + 'T00:00:00Z')) + ' 2026.';
+$('status').textContent = onTrack ? 'On track!' : 'Time to push the pace';
+if (onTrack) $('status').classList.add('ok');
+
+// count-up
+const big = $('current');
+if (motion) {
+  const from = DATA.current - 600, t0 = performance.now();
+  const tick = (t) => { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); big.textContent = fi.format(Math.round(from + 600 * e)); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+// ring
+const pct = DATA.current / goal.target, R = 92, C = 2 * Math.PI * R;
+$('ring').innerHTML = `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="${R}" fill="none" stroke="#FFC93C" stroke-width="16" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="${C}" stroke-dashoffset="${motion ? C : C * (1 - pct)}" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)"/><text x="100" y="98" text-anchor="middle" fill="#fff" font-size="38" font-weight="800" font-family="Figtree,sans-serif">${f1.format(pct * 100)}%</text><text x="100" y="122" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="13" font-family="Figtree,sans-serif">of ${fi.format(goal.target)}</text></svg>`;
+if (motion) requestAnimationFrame(() => requestAnimationFrame(() => { $('arc').style.strokeDashoffset = C * (1 - pct); }));
+
+// confetti
+const cv = $('confetti'), ctx = cv.getContext('2d');
+let parts = [], raf = 0;
+const cols = ['#FFC93C', '#FFFFFF', '#1E9E57', '#FF6B81'];
+const frame = () => {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter((p) => p.life-- > 0);
+  for (const p of parts) { p.vy += .18; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }
+  raf = parts.length ? requestAnimationFrame(frame) : 0;
+};
+const burst = () => {
+  if (!motion) return;
+  const b = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = b.width * dpr; cv.height = b.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  for (let i = 0; i < 140; i++) parts.push({x: b.width / 2, y: b.height / 3, vx: (Math.random() - .5) * 12, vy: -Math.random() * 10 - 3, r: Math.random() * 6, vr: (Math.random() - .5) * .3, s: 6 + Math.random() * 6, c: cols[i % 4], life: 160});
+  if (!raf) raf = requestAnimationFrame(frame);
+};
+
+// milestones
+const start = Math.floor(DATA.current / 1000) * 1000;
+const marks = new Set([start - 1000, start - 500, start]);
+for (let v = start + 250; v < goal.target; v += 250) marks.add(v);
+marks.add(goal.target);
+let shownNext = false;
+const wrap = $('badges');
+[...marks].filter((v) => v > 0).sort((a, b) => a - b).forEach((v) => {
+  const done = DATA.current >= v, next = !done && !shownNext; if (next) shownNext = true;
+  const isGoal = v === goal.target;
+  const b = document.createElement('button'); b.type = 'button';
+  b.className = 'badge' + (done ? ' done' : next ? ' next' : '') + (isGoal ? ' goal' : '');
+  const st = done ? 'Unlocked' : next ? fi.format(v - DATA.current) + ' to go' : isGoal ? 'The goal' : 'Locked';
+  const m = document.createElement('div'); m.className = 'm'; m.textContent = done ? '★' : isGoal ? '🏁' : next ? '→' : '🔒';
+  const l = document.createElement('div'); l.className = 'l'; l.textContent = fi.format(v);
+  const s = document.createElement('div'); s.className = 's'; s.textContent = st;
+  b.append(m, l, s); b.setAttribute('aria-label', fi.format(v) + ' followers, ' + st);
+  if (done) b.addEventListener('click', burst);
+  wrap.appendChild(b);
+  if (next) { $('nextM').textContent = fi.format(v); $('toNext').textContent = fi.format(v - DATA.current); }
+});
+const nx = wrap.querySelector('.next'); if (nx) wrap.scrollLeft = Math.max(0, nx.offsetLeft - wrap.clientWidth / 2 + 50);
+
+// pace bars
+const max = Math.max(needed, pace, 1) * 1.1;
+$('valNeed').textContent = f1.format(needed); $('valPace').textContent = f1.format(pace);
+const ahead = pace >= needed;
+$('barPace').style.background = ahead ? 'var(--green)' : 'var(--red)'; $('valPace').style.color = ahead ? 'var(--green)' : 'var(--red)';
+requestAnimationFrame(() => requestAnimationFrame(() => { $('barNeed').style.width = needed / max * 100 + '%'; $('barPace').style.width = pace / max * 100 + '%'; }));
+$('gapTxt').textContent = ahead ? 'Ahead of the pace. Keep it up!' : 'Just ' + f1.format(needed - pace) + ' more a day closes the gap. One strong day can lift the whole week.';
+
+// simulator
+const sim = $('sim');
+sim.value = String(Math.min(60, Math.max(5, Math.round(pace))));
+let wasHit = null;
+const runSim = () => {
+  const per = Number(sim.value);
+  $('simVal').textContent = per;
+  const proj = Math.round(DATA.current + per * daysLeft), hit = proj >= goal.target;
+  $('kProj').textContent = 'Followers on ' + dShort.format(new Date(goal.date + 'T00:00:00Z'));
+  $('vProj').textContent = fi.format(proj);
+  $('vWeek').textContent = fi.format(per * 7);
+  $('kDiff').textContent = hit ? 'Above the goal by' : 'Short of the goal by';
+  $('vDiff').textContent = fi.format(Math.abs(proj - goal.target));
+  $('res').classList.toggle('hit', hit);
+  $('simMsg').textContent = hit ? 'That gets you to the goal! 🎉' : 'Not quite there yet. Nudge it up a little.';
+  $('simMsg').classList.toggle('hit', hit);
+  if (hit && wasHit === false) burst();
+  wasHit = hit;
+};
+sim.addEventListener('input', runSim); runSim();
+
+// momentum chart
+const svg = $('chart'), fig = $('fig');
+const tip = document.createElement('div'); tip.className = 'tt'; tip.hidden = true; fig.appendChild(tip);
+let drawn = false;
+const draw = () => {
+  const W = fig.clientWidth, H = fig.clientHeight, m = {t: 34, r: 6, b: 26, l: 38};
+  const rows = DATA.weekly, n = rows.length, maxV = Math.max(...rows.map((r) => r[1]));
+  const top = Math.ceil(maxV / 100) * 100, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const bw = iw / n, gap = bw * .26, y = (v) => m.t + ih - v / top * ih;
+  const best = rows.reduce((b, r) => r[1] > b[1] ? r : b, rows[0]);
+  const every = W < 420 ? 3 : W < 640 ? 2 : 1;
+  let s = '';
+  for (let v = 0; v <= top; v += top / 4) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${m.l - 6}" y="${y(v)}" dy=".32em" text-anchor="end">${fi.format(v)}</text>`;
+  rows.forEach((r, i) => {
+    const x = m.l + i * bw + gap / 2, w = bw - gap, isBest = r === best;
+    s += `<rect data-i="${i}" x="${x}" y="${y(r[1])}" width="${w}" height="${m.t + ih - y(r[1])}" rx="6" fill="${isBest ? '#F29F05' : 'var(--red)'}" style="transform-origin:${x}px ${m.t + ih}px;${motion && !drawn ? `animation:grow .7s ${i * 40}ms ease-out both` : ''}"/>`;
+    if (W >= 400) s += `<text x="${x + w / 2}" y="${y(r[1]) - 6}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${fi.format(r[1])}</text>`;
+    if ((n - 1 - i) % every === 0) s += `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${dShort.format(new Date(r[0] + 'T00:00:00Z'))}</text>`;
+    if (isBest) s += `<text x="${x + w / 2}" y="${y(r[1]) - (W >= 400 ? 24 : 8)}" text-anchor="middle" style="font-size:16px">🏆</text>`;
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = '<style>@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}</style>' + s;
+  drawn = true;
+};
+const ro = new ResizeObserver(draw); ro.observe(fig);
+svg.addEventListener('pointermove', (ev) => {
+  const i = ev.target.dataset && ev.target.dataset.i; if (i == null) { tip.hidden = true; return; }
+  const r = DATA.weekly[i]; tip.hidden = false;
+  tip.textContent = 'Week of ' + dShort.format(new Date(r[0] + 'T00:00:00Z')) + ': ' + fi.format(r[1]) + ' new follows';
+  const b = fig.getBoundingClientRect(), tw = tip.offsetWidth;
+  tip.style.left = Math.min(Math.max(0, ev.clientX - b.left - tw / 2), b.width - tw) + 'px';
+  tip.style.top = Math.max(0, ev.clientY - b.top - 46) + 'px';
+});
+svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+
+// hall of fame
+const medals = ['🥇', '🥈', '🥉', '4', '5'];
+DATA.top.forEach((p, i) => {
+  const c = document.createElement('div'); c.className = 'post';
+  const add = (cls, txt, tag) => { const e = document.createElement(tag || 'div'); e.className = cls; e.textContent = txt; c.appendChild(e); return e; };
+  add('r', medals[i]); add('f', '+' + fi.format(p.follows)); add('fl', 'new followers · ' + fi.format(p.reach) + ' reached');
+  add('cap', p.cap); add('meta', dShort.format(new Date(p.date + 'T00:00:00Z')) + ' · ' + p.type + ' · ' + p.topic);
+  const a = add('open', (p.type === 'Reel' ? 'Watch the Reel ↗' : 'View the post ↗'), 'a');
+  a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
+  $('hof').appendChild(c);
+});
+}
+</script>
+</body>
+</html>
