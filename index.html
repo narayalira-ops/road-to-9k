@@ -4,170 +4,264 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Road to 9K</title>
-<meta name="claude:search" content="A motivating follower-goal page for an Instagram account, in deep red with gold and green accents. It shows the follower count with a progress ring, milestone badges with confetti, a daily pace check, a slider to try daily follower targets, a weekly momentum chart and the top posts. Also known as a goal tracker or growth scoreboard.">
+<meta name="claude:search" content="A follower scoreboard for a politician's Instagram and Facebook, in deep red with gold accents. It shows total followers on both platforms, a progress ring to the Instagram goal, follower age groups by platform, milestone badges with confetti, a daily target slider, weekly momentum and top Reels. Also known as a growth tracker or campaign tally board.">
 <style>
-/* VOICE: a team scoreboard, upbeat and clear
-   IDEA: a campaign tally board counting up to the goal
-   PICTURE: gold progress ring on a red field
-   COLOUR and TYPE: Labour red, gold accent, green for wins; Figtree
-   LAYOUT: red hero, then white cards in one column, two side by side on wide screens */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap');
-:root{color-scheme:light dark;--red:#C8102E;--red2:#8E0A1F;--red3:#5E0614;--gold:#FFC93C;--green:#1E9E57;
-  --bg:light-dark(#F7F3F2,#140C0D);--card:light-dark(#fff,#221618);--ink:light-dark(#1B1B1B,#F4ECEC);--muted:light-dark(#666,#B9A9AB);
-  --soft:light-dark(#FBF8F7,#2C1D20);--track:light-dark(#F3EFEE,#3A282B);--hitbg:light-dark(#E9F7EF,#123222);--missbg:light-dark(#FFF0F2,#3A1820);--pink:light-dark(#FDE7EB,#4A1E27);--pinkink:light-dark(#8E0A1F,#FFC9D2)}
+/* VOICE: a campaign tally board, proud and upbeat
+   IDEA: the count-board in a campaign office, ticking up to the goal
+   PICTURE: gold ring plus a giant outlined 9K on a red field
+   COLOUR and TYPE: Labour red dominant, gold for wins, plum support; Figtree 800 headings
+   LAYOUT: full-bleed red hero, then platform pair, audience, goal tools, momentum, top Reels */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&display=swap');
+:root{color-scheme:light dark;--red:#C8102E;--red2:#8E0A1F;--red3:#4E0511;--gold:#FFC93C;--gold2:#F29F05;--plum:#6B2A3A;--green:#1E9E57;
+  --bg:light-dark(#F6F1F0,#120A0C);--card:light-dark(#fff,#1F1416);--ink:light-dark(#1B1416,#F6EDEE);--muted:light-dark(#6E6266,#BBA9AD);
+  --soft:light-dark(#FAF5F4,#2A1B1F);--track:light-dark(#F1EAE9,#3A282C);--hitbg:light-dark(#E8F6EE,#11301F);--missbg:light-dark(#FFF0F2,#38161D);
+  --pink:light-dark(#FDE7EB,#4A1E27);--pinkink:light-dark(#8E0A1F,#FFC9D2);--men:light-dark(#6B2A3A,#E7A3B2)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(3vw,14px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
 <style>
-.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#E01A3C 0%,var(--red) 35%,var(--red2) 75%,var(--red3) 100%);padding:clamp(24px,4vw,44px) max(5vw,18px) 28px}
-.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.06)}
-#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.in{max-width:1180px;margin:0 auto;position:relative;z-index:2}
-.top{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-.kick{margin:0;font-size:14px;font-weight:600;opacity:.9}
-h1{margin:6px 0 0;font-size:clamp(28px,4vw,42px);line-height:1.05;font-weight:800;text-wrap:balance}
-.count{margin:14px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.big{font-size:clamp(60px,12vw,112px);font-weight:800;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.unit{font-size:18px;opacity:.9}
-.ring{width:min(220px,46vw);aspect-ratio:1;flex:none}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(110% 130% at 0% 0%,#E31B3F 0%,var(--red) 38%,var(--red2) 72%,var(--red3) 100%);padding:clamp(26px,4vw,48px) 0 clamp(70px,8vw,96px)}
+.wm{position:absolute;right:-2vw;bottom:-6vw;font-size:clamp(200px,34vw,460px);font-weight:900;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.14);pointer-events:none;user-select:none}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.hin{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:760px){.hin{grid-template-columns:1fr}}
+.kick{margin:0;font-size:14px;font-weight:700;opacity:.9}
+h1{margin:8px 0 0;font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
+.total{display:block;font-size:clamp(64px,11vw,124px);font-weight:900;line-height:.92;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:10px}
+.split{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:18px 0 10px;max-width:520px;background:rgba(255,255,255,.15)}
+.split i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
+.legend b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.goalbox{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px;backdrop-filter:blur(3px)}
+.goalbox .gt{margin:0;font-size:14px;font-weight:700;opacity:.92;text-align:center}
+.ring{width:min(210px,58vw);aspect-ratio:1}
 .ring svg{width:100%;height:100%}
-.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:22px}
-.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:12px 14px}
-.chip b{display:block;font-size:30px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums}
-.chip span{font-size:13px;opacity:.88}
-.say{margin:18px 0 0;font-size:16px;max-width:68ch}
-.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700;font-size:14px;background:#fff;color:var(--red)}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:14px;background:#fff;color:var(--red)}
 .pill.ok{background:var(--green);color:#fff}
-.asof{margin:10px 0 0;font-size:13px;opacity:.8}
 </style>
 <section class="hero">
   <canvas id="confetti" aria-hidden="true"></canvas>
-  <div class="in">
-    <div class="top">
-      <div>
-        <p class="kick">@lauraharmoncork · Road to 9K</p>
-        <h1>Every follower is a step closer.</h1>
-        <p class="count"><span class="big" id="current">8,146</span><span class="unit">followers</span></p>
+  <div class="wm" aria-hidden="true">9K</div>
+  <div class="wrap hin">
+    <div>
+      <p class="kick">Laura Harmon · Cork South Central</p>
+      <h1>People following Laura on Instagram and Facebook</h1>
+      <span class="total" id="total">13,746</span>
+      <div class="split" aria-hidden="true"><i id="splitIg" style="background:#fff"></i><i id="splitFb" style="background:var(--gold)"></i></div>
+      <div class="legend">
+        <span><span class="dot" style="background:#fff"></span>Instagram <b id="igN">8,146</b></span>
+        <span><span class="dot" style="background:var(--gold)"></span>Facebook <b id="fbN">5,600</b></span>
       </div>
-      <div class="ring" id="ring" role="img" aria-label="Progress ring towards the follower goal"></div>
     </div>
-    <div class="chips">
-      <div class="chip"><b id="daysLeft">—</b><span>days left</span></div>
-      <div class="chip"><b id="remaining">—</b><span>followers to go</span></div>
-      <div class="chip"><b id="needed">—</b><span>new a day needed</span></div>
-      <div class="chip"><b id="pace">—</b><span>new a day lately</span></div>
+    <div class="goalbox">
+      <p class="gt">Instagram goal: <span id="goalTxt">9,000 by 31 December</span></p>
+      <div class="ring" id="ring" role="img" aria-label="Progress ring towards the Instagram follower goal"></div>
+      <span class="pill" id="status">—</span>
     </div>
-    <p class="say">Goal: <b id="goalTxt">9,000 by 31 December</b>. <span class="pill" id="status">—</span></p>
-    <p class="asof" id="asof">Followers counted on 8 December 2026.</p>
   </div>
 </section>
 
 <style>
-main{max-width:1180px;margin:0 auto;padding:22px max(3vw,14px) 30px;display:flex;flex-direction:column;gap:18px}
-.card{background:var(--card);border-radius:22px;padding:clamp(18px,2.4vw,26px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(142,10,31,.08)}
-h2{margin:0;font-size:22px;line-height:1.2;font-weight:800}
-.sub{margin:4px 0 0;color:var(--muted);font-size:14px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.chips{position:relative;z-index:3;margin-top:calc(-1 * clamp(44px,5vw,60px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chip{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(78,5,17,.14)}
+.chip b{display:block;font-size:clamp(28px,4vw,38px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--red)}
+.chip span{font-size:14px;color:var(--muted)}
+.asof{margin:10px 2px 0;font-size:13px;color:var(--muted)}
+</style>
+<div class="wrap">
+  <div class="chips">
+    <div class="chip"><b id="daysLeft">—</b><span>days left</span></div>
+    <div class="chip"><b id="remaining">—</b><span>Instagram followers to go</span></div>
+    <div class="chip"><b id="needed">—</b><span>new a day needed</span></div>
+    <div class="chip"><b id="pace">—</b><span>new a day lately</span></div>
+  </div>
+  <p class="asof" id="asof">Follower counts from 8 December 2026.</p>
+</div>
+
+<style>
+main{display:flex;flex-direction:column;gap:20px;padding-top:22px;padding-bottom:30px}
+.card{background:var(--card);border-radius:24px;padding:clamp(18px,2.6vw,28px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(142,10,31,.07)}
+h2{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-weight:800;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:70ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.plat{position:relative;overflow:hidden}
+.plat .tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.plat .tag i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.plat .n{margin:8px 0 2px;font-size:clamp(44px,6vw,60px);font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.fact{background:var(--soft);border-radius:16px;padding:12px}
+.fact b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.fact span{font-size:13px;color:var(--muted)}
+@media(max-width:420px){.facts{gap:6px}.fact{padding:10px 8px}.fact b{font-size:18px}}
+</style>
+<main class="wrap">
+  <div class="two">
+    <section class="card plat">
+      <span class="tag"><i style="background:var(--red)"></i>Instagram</span>
+      <p class="n">8,146</p>
+      <p class="sub">followers on 8 December</p>
+      <div class="facts">
+        <div class="fact"><b>+1,030</b><span>new follows, last 28 days</span></div>
+        <div class="fact"><b>35–44</b><span>biggest age group (31%)</span></div>
+        <div class="fact"><b>62%</b><span>women</span></div>
+      </div>
+    </section>
+    <section class="card plat">
+      <span class="tag"><i style="background:var(--gold2)"></i>Facebook</span>
+      <p class="n">5,600</p>
+      <p class="sub">followers on 8 December</p>
+      <div class="facts">
+        <div class="fact"><b>+1,631</b><span>new follows, last 28 days</span></div>
+        <div class="fact"><b>65+</b><span>biggest age group (24%)</span></div>
+        <div class="fact"><b>64%</b><span>women</span></div>
+      </div>
+    </section>
+  </div>
+
+<style>
+.tabs{display:inline-flex;flex-wrap:wrap;background:var(--track);border-radius:999px;padding:4px;margin-top:16px;gap:2px}
+.tab{border:0;background:transparent;padding:10px 16px;min-height:44px;border-radius:999px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
+.tab[aria-pressed=true]{background:var(--red);color:#fff}
+.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--muted)}
+.ages{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:10px;align-items:center}
+.arow .lab{text-align:center;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.side{display:flex;align-items:center;gap:8px}
+.side.l{flex-direction:row-reverse}
+.abar{height:26px;border-radius:8px;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.side span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp{display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 10px;align-items:center}
+.cmp .lab{font-weight:800;font-size:14px}
+.cmp .pair{display:flex;flex-direction:column;gap:4px}
+.cmp .ln{display:flex;align-items:center;gap:8px}
+.cmp .abar{height:16px;border-radius:6px}
+.insight{margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--soft);font-size:16px;max-width:none}
+.insight b{color:var(--red)}
+</style>
+  <section class="card" id="audience">
+    <h2>Who follows Laura</h2>
+    <p class="sub">Age groups of current followers, as reported by Meta. Instagram export of 8 December, Facebook export of 26 November.</p>
+    <div class="tabs" role="group" aria-label="Choose a platform">
+      <button class="tab" type="button" data-view="ig" aria-pressed="true">Instagram</button>
+      <button class="tab" type="button" data-view="fb" aria-pressed="false">Facebook</button>
+      <button class="tab" type="button" data-view="cmp" aria-pressed="false">Compare</button>
+    </div>
+    <div class="keys" id="keys"></div>
+    <div class="ages" id="ages" role="img" aria-label="Bar chart of follower age groups"></div>
+    <p class="insight" id="insight"></p>
+  </section>
+
+<style>
 .badges{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 8px;scroll-snap-type:x mandatory}
-.badge{scroll-snap-align:start;flex:0 0 100px;border:0;background:var(--soft);border-radius:18px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;color:var(--ink);min-height:44px}
-.badge .m{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;background:var(--track);color:var(--muted)}
-.badge .l{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.badge{scroll-snap-align:start;flex:0 0 104px;border:0;background:var(--soft);border-radius:18px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;color:var(--ink)}
+.badge .m{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;background:var(--track);color:var(--muted)}
+.badge .l{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
 .badge .s{font-size:13px;color:var(--muted)}
 .badge.done{cursor:pointer}
-.badge.done .m{background:linear-gradient(145deg,var(--gold),#F29F05);color:#fff;box-shadow:0 4px 12px rgba(242,159,5,.35)}
+.badge.done .m{background:linear-gradient(145deg,var(--gold),var(--gold2));color:#fff;box-shadow:0 4px 14px rgba(242,159,5,.4)}
 .badge.next{outline:2px solid var(--red)}
 .badge.next .m{background:var(--red);color:#fff;animation:pulse 1.6s ease-in-out infinite}
 .badge.goal .m{background:var(--ink);color:var(--card)}
 .badge:focus-visible{outline:3px solid var(--gold)}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}50%{box-shadow:0 0 0 10px rgba(200,16,46,0)}}
-.prow{display:grid;grid-template-columns:110px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px;margin-top:14px}
-.track{height:24px;background:var(--track);border-radius:999px;overflow:hidden}
-.bar{height:100%;border-radius:999px;width:0;transition:width 1s ease-out}
-.pval{font-weight:800;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
-.gap{margin:16px 0 0;font-size:15px}
-.slrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
-input[type=range]{flex:1 1 220px;accent-color:var(--red);height:44px}
-input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.out{font-weight:700;font-size:16px;white-space:nowrap}
-.out b{font-size:32px;font-weight:800;color:var(--red);font-variant-numeric:tabular-nums}
-.res{margin-top:14px;border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;background:var(--missbg);transition:background .3s}
-.res.hit{background:var(--hitbg)}
-.res .k{font-size:13px;color:var(--muted)}
-.res .v{font-size:30px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
-.res .v.main{color:var(--red)}.res.hit .v.main{color:var(--green)}
-.msg{margin:12px 0 0;font-weight:700;font-size:16px;color:var(--red)}.msg.hit{color:var(--green)}
-.fig{position:relative;height:260px;margin-top:12px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{fill:var(--muted);font-size:12px;font-family:inherit}
-.tt{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--track);box-shadow:0 6px 18px rgba(0,0,0,.15);border-radius:12px;padding:8px 10px;font-size:13px;white-space:nowrap}
-.hof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px}
-.post{border-radius:18px;padding:14px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
-.post .r{font-size:26px;line-height:1}
-.post .f{font-size:30px;font-weight:800;color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
-.post .fl,.post .meta{font-size:13px;color:var(--muted)}
-.post .cap{font-size:14px;line-height:1.4}
-.open{margin-top:auto;align-self:flex-start;padding:9px 14px;border-radius:999px;background:var(--pink);color:var(--pinkink);font-size:14px;font-weight:600;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-.open:hover,.open:focus-visible{filter:brightness(.96);outline:2px solid var(--pinkink)}
-footer{max-width:1180px;margin:0 auto;padding:0 max(3vw,14px) 34px;color:var(--muted);font-size:13px}
-footer p{max-width:75ch}
 </style>
-<main>
   <section class="card">
-    <h2>Milestones</h2>
+    <h2>Instagram milestones</h2>
     <p class="sub">Gold ones are unlocked. Tap one to celebrate. Next up: <b id="nextM">—</b>, only <b id="toNext">—</b> to go.</p>
     <div class="badges" id="badges"></div>
   </section>
 
+<style>
+.prow{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:15px;margin-top:16px}
+.track{height:26px;background:var(--track);border-radius:999px;overflow:hidden}
+.bar{height:100%;border-radius:999px;width:0;transition:width 1s ease-out}
+.pval{font-weight:900;font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+.gap{margin:18px 0 0;font-size:16px}
+.slrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+input[type=range]{flex:1 1 200px;accent-color:var(--red);height:44px}
+input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.out{font-weight:700;font-size:16px;white-space:nowrap}
+.out b{font-size:34px;font-weight:900;color:var(--red);font-variant-numeric:tabular-nums}
+.res{margin-top:14px;border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;background:var(--missbg);transition:background .3s}
+.res.hit{background:var(--hitbg)}
+.res .k{font-size:13px;color:var(--muted)}
+.res .v{font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.res .v.main{color:var(--red)}.res.hit .v.main{color:var(--green)}
+.msg{margin:12px 0 0;font-weight:700;font-size:16px;color:var(--red)}.msg.hit{color:var(--green)}
+</style>
   <div class="two">
     <section class="card">
       <h2>Pace check</h2>
-      <p class="sub">New followers a day (after unfollows): what the goal needs against the last <span id="paceDays">9</span> days.</p>
+      <p class="sub">New Instagram followers a day, after unfollows: what the goal needs against the last <span id="paceDays">9</span> days.</p>
       <div class="prow"><div>Needed</div><div class="track"><div class="bar" id="barNeed" style="background:var(--ink)"></div></div><div class="pval" id="valNeed">—</div></div>
       <div class="prow"><div>Lately</div><div class="track"><div class="bar" id="barPace"></div></div><div class="pval" id="valPace">—</div></div>
       <p class="gap" id="gapTxt"></p>
     </section>
-
     <section class="card">
       <h2>What if?</h2>
-      <p class="sub">Pick a daily target of new followers and see where the account lands on the goal date.</p>
+      <p class="sub">Pick a daily target of new Instagram followers and see where the account lands on the goal date.</p>
       <div class="slrow">
-        <input type="range" id="sim" min="5" max="60" step="1" value="22" aria-label="New followers a day">
+        <input type="range" id="sim" min="5" max="60" step="1" value="22" aria-label="New Instagram followers a day">
         <div class="out"><b id="simVal">22</b> a day</div>
       </div>
       <div class="res" id="res">
         <div><div class="k" id="kProj">On the goal date</div><div class="v main" id="vProj">—</div></div>
-        <div><div class="k">New followers a week</div><div class="v" id="vWeek">—</div></div>
-        <div><div class="k" id="kDiff">Short of the goal by</div><div class="v" id="vDiff">—</div></div>
+        <div><div class="k">New a week</div><div class="v" id="vWeek">—</div></div>
+        <div><div class="k" id="kDiff">Short by</div><div class="v" id="vDiff">—</div></div>
       </div>
       <p class="msg" id="simMsg"></p>
     </section>
   </div>
 
+<style>
+.fig{position:relative;height:270px;margin-top:12px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{fill:var(--muted);font-size:12px;font-family:inherit}
+.tt{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--track);box-shadow:0 6px 18px rgba(0,0,0,.15);border-radius:12px;padding:8px 10px;font-size:13px;white-space:nowrap}
+.hof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px;margin-top:16px}
+.post{border-radius:20px;padding:16px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.post .r{font-size:28px;line-height:1}
+.post .f{font-size:32px;font-weight:900;color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
+.post .fl,.post .meta{font-size:13px;color:var(--muted)}
+.post .cap{font-size:14px;line-height:1.4}
+.open{margin-top:auto;align-self:flex-start;padding:9px 14px;border-radius:999px;background:var(--pink);color:var(--pinkink);font-size:14px;font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.open:hover,.open:focus-visible{filter:brightness(.96);outline:2px solid var(--pinkink)}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}
+footer p{max-width:80ch;margin:0}
+</style>
   <section class="card">
-    <h2>Momentum</h2>
+    <h2>Instagram momentum</h2>
     <p class="sub">New Instagram follows each week (before unfollows), last 12 full weeks. The trophy marks the best week.</p>
-    <div class="fig" id="fig" role="img" aria-label="Bar chart of new follows per week for the last 12 weeks"><svg id="chart"></svg></div>
+    <div class="fig" id="fig" role="img" aria-label="Bar chart of new Instagram follows per week for the last 12 weeks"><svg id="chart"></svg></div>
   </section>
 
   <section class="card">
     <h2>Hall of fame</h2>
-    <p class="sub">The posts that brought the most followers in the 60 days to 6 December.</p>
+    <p class="sub">The Instagram posts that brought the most followers in the 60 days to 6 December.</p>
     <div class="hof" id="hof"></div>
   </section>
 </main>
-<footer>
-  <p>Followers are the profile count, logged by hand. "Lately" compares the latest count with the one 9 days earlier, so unfollows are already taken off. "What if?" adds the daily number you pick, every day from today to the goal date. Weekly follows and top posts come from Meta Business Suite exports up to 6 December 2026. This page is a snapshot and is updated by hand.</p>
+<footer class="wrap">
+  <p>Instagram and Facebook totals are the profile counts on 8 December 2026. "Lately" compares the Instagram count with the one 9 days earlier, so unfollows are already taken off. "What if?" adds the daily number you pick, every day from today to the goal date. New follows, age groups, weekly figures and top posts come from Meta Business Suite exports up to 7 December 2026. This page is a snapshot, updated by hand.</p>
 </footer>
 
 <script>
 {
 const DATA = {
-  asOf: '2026-12-08', current: 8146, ref: {date: '2026-11-29', followers: 7951},
+  asOf: '2026-12-08', ig: 8146, fb: 5600, ref: {date: '2026-11-29', followers: 7951},
   goals: [{target: 9000, date: '2026-12-31'}, {target: 10000, date: '2027-01-31'}, {target: 15000, date: '2027-02-28'}],
+  ages: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'],
+  igAge: {w: [2.9, 11.9, 18.8, 15.3, 8.3, 5.1], m: [3.5, 10.3, 11.9, 5.8, 3.7, 2.5]},
+  fbAge: {w: [0.2, 7.6, 13, 14.6, 13.5, 15.5], m: [0.3, 6.5, 9.3, 5.7, 5.8, 8]},
   weekly: [['2026-09-14',179],['2026-09-21',132],['2026-09-28',97],['2026-10-05',193],['2026-10-12',81],['2026-10-19',42],['2026-10-26',237],['2026-11-02',325],['2026-11-09',138],['2026-11-16',227],['2026-11-23',476],['2026-11-30',189]],
   top: [
     {date:'2026-11-22',type:'Reel',cap:'We need answers! How could the HSE boss not have heard the meeting recording when it wa…',reach:56222,follows:256,topic:'Health',link:'https://www.instagram.com/reel/DgDX-fVomW7/'},
@@ -183,40 +277,47 @@ const f1 = new Intl.NumberFormat('en-IE', {minimumFractionDigits: 1, maximumFrac
 const dLong = new Intl.DateTimeFormat('en-IE', {day: 'numeric', month: 'long', timeZone: 'UTC'});
 const dShort = new Intl.DateTimeFormat('en-IE', {day: 'numeric', month: 'short', timeZone: 'UTC'});
 const day = (s) => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
+const asDate = (s) => new Date(s + 'T00:00:00Z');
 const now = new Date();
 const today = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
 const $ = (id) => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const later = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));
 
+// totals
+const total = DATA.ig + DATA.fb;
+$('splitIg').style.width = DATA.ig / total * 100 + '%';
+$('splitFb').style.width = DATA.fb / total * 100 + '%';
+const countUp = (node, to, span) => {
+  if (!motion) { node.textContent = fi.format(to); return; }
+  const from = to - span, t0 = performance.now();
+  const tick = (t) => { const k = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - k, 3); node.textContent = fi.format(Math.round(from + span * e)); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+};
+countUp($('total'), total, 900);
+
+// goal maths (Instagram)
 const paceDays = day(DATA.asOf) - day(DATA.ref.date);
-const pace = (DATA.current - DATA.ref.followers) / paceDays;
-const goal = DATA.goals.find((g) => g.target > DATA.current && day(g.date) >= today) || DATA.goals[DATA.goals.length - 1];
+const pace = (DATA.ig - DATA.ref.followers) / paceDays;
+const goal = DATA.goals.find((g) => g.target > DATA.ig && day(g.date) >= today) || DATA.goals[DATA.goals.length - 1];
 const daysLeft = Math.max(0, day(goal.date) - today);
-const remaining = Math.max(0, goal.target - DATA.current);
+const remaining = Math.max(0, goal.target - DATA.ig);
 const needed = daysLeft > 0 ? remaining / daysLeft : remaining;
-const onTrack = DATA.current + pace * Math.max(0, day(goal.date) - day(DATA.asOf)) >= goal.target;
-
+const onTrack = DATA.ig + pace * Math.max(0, day(goal.date) - day(DATA.asOf)) >= goal.target;
 $('daysLeft').textContent = fi.format(daysLeft);
 $('remaining').textContent = fi.format(remaining);
 $('needed').textContent = f1.format(needed);
 $('pace').textContent = f1.format(pace);
 $('paceDays').textContent = paceDays;
-$('goalTxt').textContent = fi.format(goal.target) + ' by ' + dLong.format(new Date(goal.date + 'T00:00:00Z'));
-$('asof').textContent = 'Followers counted on ' + dLong.format(new Date(DATA.asOf + 'T00:00:00Z')) + ' 2026.';
+$('goalTxt').textContent = fi.format(goal.target) + ' by ' + dLong.format(asDate(goal.date));
+$('asof').textContent = 'Follower counts from ' + dLong.format(asDate(DATA.asOf)) + ' 2026.';
 $('status').textContent = onTrack ? 'On track!' : 'Time to push the pace';
 if (onTrack) $('status').classList.add('ok');
 
-// count-up
-const big = $('current');
-if (motion) {
-  const from = DATA.current - 600, t0 = performance.now();
-  const tick = (t) => { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); big.textContent = fi.format(Math.round(from + 600 * e)); if (k < 1) requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-}
-
 // ring
-const pct = DATA.current / goal.target, R = 92, C = 2 * Math.PI * R;
-$('ring').innerHTML = `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="${R}" fill="none" stroke="#FFC93C" stroke-width="16" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="${C}" stroke-dashoffset="${motion ? C : C * (1 - pct)}" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.2,1)"/><text x="100" y="98" text-anchor="middle" fill="#fff" font-size="38" font-weight="800" font-family="Figtree,sans-serif">${f1.format(pct * 100)}%</text><text x="100" y="122" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="13" font-family="Figtree,sans-serif">of ${fi.format(goal.target)}</text></svg>`;
-if (motion) requestAnimationFrame(() => requestAnimationFrame(() => { $('arc').style.strokeDashoffset = C * (1 - pct); }));
+const pct = DATA.ig / goal.target, R = 90, C = 2 * Math.PI * R;
+$('ring').innerHTML = `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="18"/><circle id="arc" cx="100" cy="100" r="${R}" fill="none" stroke="#FFC93C" stroke-width="18" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="${C}" stroke-dashoffset="${motion ? C : C * (1 - pct)}" style="transition:stroke-dashoffset 1.5s cubic-bezier(.2,.7,.2,1)"/><text x="100" y="96" text-anchor="middle" fill="#fff" font-size="40" font-weight="900" font-family="Figtree,sans-serif">${f1.format(pct * 100)}%</text><text x="100" y="122" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="14" font-family="Figtree,sans-serif">${fi.format(DATA.ig)} of ${fi.format(goal.target)}</text></svg>`;
+if (motion) later(() => { $('arc').style.strokeDashoffset = C * (1 - pct); });
 
 // confetti
 const cv = $('confetti'), ctx = cv.getContext('2d');
@@ -232,39 +333,82 @@ const burst = () => {
   if (!motion) return;
   const b = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   cv.width = b.width * dpr; cv.height = b.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  for (let i = 0; i < 140; i++) parts.push({x: b.width / 2, y: b.height / 3, vx: (Math.random() - .5) * 12, vy: -Math.random() * 10 - 3, r: Math.random() * 6, vr: (Math.random() - .5) * .3, s: 6 + Math.random() * 6, c: cols[i % 4], life: 160});
+  for (let i = 0; i < 150; i++) parts.push({x: b.width / 2, y: b.height / 3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 10 - 3, r: Math.random() * 6, vr: (Math.random() - .5) * .3, s: 6 + Math.random() * 6, c: cols[i % 4], life: 170});
   if (!raf) raf = requestAnimationFrame(frame);
 };
 
+// audience
+const IG = 'var(--red)', FB = 'var(--gold2)';
+const views = {
+  ig: {data: DATA.igAge, insight: 'On Instagram the biggest group is <b>35–44</b> (31%), and <b>women aged 35–54</b> alone are a third of all followers.'},
+  fb: {data: DATA.fbAge, insight: 'Facebook skews older: <b>65+</b> is the biggest group (24%), and <b>63%</b> of followers are 45 or over.'},
+  cmp: {insight: 'Instagram reaches the <b>25–44</b> crowd best; Facebook is where the <b>55+</b> audience is. Together they cover every age group.'}
+};
+const keyItem = (color, label) => { const s = el('span'); const d = el('span', 'dot'); d.style.background = color; s.append(d, document.createTextNode(label)); return s; };
+const showAudience = (v) => {
+  const box = $('ages'), keys = $('keys');
+  box.replaceChildren(); keys.replaceChildren();
+  const bars = [];
+  if (v === 'cmp') {
+    keys.append(keyItem(IG, 'Instagram'), keyItem(FB, 'Facebook'));
+    const tot = (a, i) => a.w[i] + a.m[i];
+    const max = Math.max(...DATA.ages.map((_, i) => Math.max(tot(DATA.igAge, i), tot(DATA.fbAge, i))));
+    DATA.ages.forEach((age, i) => {
+      const row = el('div', 'cmp');
+      const pair = el('div', 'pair');
+      [[DATA.igAge, IG], [DATA.fbAge, FB]].forEach(([a, col]) => {
+        const ln = el('div', 'ln'), b = el('div', 'abar'); b.style.background = col; bars.push([b, tot(a, i) / max * 82]);
+        ln.append(b, el('span', null, f1.format(tot(a, i)) + '%')); pair.appendChild(ln);
+      });
+      row.append(el('div', 'lab', age), pair); box.appendChild(row);
+    });
+  } else {
+    keys.append(keyItem('var(--red)', 'Women'), keyItem('var(--men)', 'Men'));
+    const a = views[v].data, max = Math.max(...a.w, ...a.m);
+    DATA.ages.forEach((age, i) => {
+      const row = el('div', 'arow');
+      const l = el('div', 'side l'), r = el('div', 'side');
+      const bw = el('div', 'abar'); bw.style.background = 'var(--red)'; bars.push([bw, a.w[i] / max * 80]);
+      const bm = el('div', 'abar'); bm.style.background = 'var(--men)'; bars.push([bm, a.m[i] / max * 80]);
+      l.append(bw, el('span', null, f1.format(a.w[i]) + '%')); r.append(bm, el('span', null, f1.format(a.m[i]) + '%'));
+      row.append(l, el('div', 'lab', age), r); box.appendChild(row);
+    });
+  }
+  $('insight').innerHTML = views[v].insight;
+  if (motion) later(() => bars.forEach(([b, w]) => { b.style.width = w + '%'; }));
+  else bars.forEach(([b, w]) => { b.style.width = w + '%'; });
+};
+document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+  showAudience(t.dataset.view);
+}));
+showAudience('ig');
+
 // milestones
-const start = Math.floor(DATA.current / 1000) * 1000;
+const start = Math.floor(DATA.ig / 1000) * 1000;
 const marks = new Set([start - 1000, start - 500, start]);
 for (let v = start + 250; v < goal.target; v += 250) marks.add(v);
 marks.add(goal.target);
 let shownNext = false;
 const wrap = $('badges');
 [...marks].filter((v) => v > 0).sort((a, b) => a - b).forEach((v) => {
-  const done = DATA.current >= v, next = !done && !shownNext; if (next) shownNext = true;
+  const done = DATA.ig >= v, next = !done && !shownNext; if (next) shownNext = true;
   const isGoal = v === goal.target;
-  const b = document.createElement('button'); b.type = 'button';
-  b.className = 'badge' + (done ? ' done' : next ? ' next' : '') + (isGoal ? ' goal' : '');
-  const st = done ? 'Unlocked' : next ? fi.format(v - DATA.current) + ' to go' : isGoal ? 'The goal' : 'Locked';
-  const m = document.createElement('div'); m.className = 'm'; m.textContent = done ? '★' : isGoal ? '🏁' : next ? '→' : '🔒';
-  const l = document.createElement('div'); l.className = 'l'; l.textContent = fi.format(v);
-  const s = document.createElement('div'); s.className = 's'; s.textContent = st;
-  b.append(m, l, s); b.setAttribute('aria-label', fi.format(v) + ' followers, ' + st);
+  const b = el('button', 'badge' + (done ? ' done' : next ? ' next' : '') + (isGoal ? ' goal' : '')); b.type = 'button';
+  const st = done ? 'Unlocked' : next ? fi.format(v - DATA.ig) + ' to go' : isGoal ? 'The goal' : 'Locked';
+  b.append(el('div', 'm', done ? '★' : isGoal ? '🏁' : next ? '→' : '🔒'), el('div', 'l', fi.format(v)), el('div', 's', st));
+  b.setAttribute('aria-label', fi.format(v) + ' followers, ' + st);
   if (done) b.addEventListener('click', burst);
   wrap.appendChild(b);
-  if (next) { $('nextM').textContent = fi.format(v); $('toNext').textContent = fi.format(v - DATA.current); }
+  if (next) { $('nextM').textContent = fi.format(v); $('toNext').textContent = fi.format(v - DATA.ig); }
 });
-const nx = wrap.querySelector('.next'); if (nx) wrap.scrollLeft = Math.max(0, nx.offsetLeft - wrap.clientWidth / 2 + 50);
+const nx = wrap.querySelector('.next'); if (nx) wrap.scrollLeft = Math.max(0, nx.offsetLeft - wrap.clientWidth / 2 + 52);
 
 // pace bars
-const max = Math.max(needed, pace, 1) * 1.1;
+const max = Math.max(needed, pace, 1) * 1.1, ahead = pace >= needed;
 $('valNeed').textContent = f1.format(needed); $('valPace').textContent = f1.format(pace);
-const ahead = pace >= needed;
 $('barPace').style.background = ahead ? 'var(--green)' : 'var(--red)'; $('valPace').style.color = ahead ? 'var(--green)' : 'var(--red)';
-requestAnimationFrame(() => requestAnimationFrame(() => { $('barNeed').style.width = needed / max * 100 + '%'; $('barPace').style.width = pace / max * 100 + '%'; }));
+later(() => { $('barNeed').style.width = needed / max * 100 + '%'; $('barPace').style.width = pace / max * 100 + '%'; });
 $('gapTxt').textContent = ahead ? 'Ahead of the pace. Keep it up!' : 'Just ' + f1.format(needed - pace) + ' more a day closes the gap. One strong day can lift the whole week.';
 
 // simulator
@@ -272,10 +416,9 @@ const sim = $('sim');
 sim.value = String(Math.min(60, Math.max(5, Math.round(pace))));
 let wasHit = null;
 const runSim = () => {
-  const per = Number(sim.value);
+  const per = Number(sim.value), proj = Math.round(DATA.ig + per * daysLeft), hit = proj >= goal.target;
   $('simVal').textContent = per;
-  const proj = Math.round(DATA.current + per * daysLeft), hit = proj >= goal.target;
-  $('kProj').textContent = 'Followers on ' + dShort.format(new Date(goal.date + 'T00:00:00Z'));
+  $('kProj').textContent = 'Followers on ' + dShort.format(asDate(goal.date));
   $('vProj').textContent = fi.format(proj);
   $('vWeek').textContent = fi.format(per * 7);
   $('kDiff').textContent = hit ? 'Above the goal by' : 'Short of the goal by';
@@ -290,23 +433,23 @@ sim.addEventListener('input', runSim); runSim();
 
 // momentum chart
 const svg = $('chart'), fig = $('fig');
-const tip = document.createElement('div'); tip.className = 'tt'; tip.hidden = true; fig.appendChild(tip);
+const tip = el('div', 'tt'); tip.hidden = true; fig.appendChild(tip);
 let drawn = false;
 const draw = () => {
-  const W = fig.clientWidth, H = fig.clientHeight, m = {t: 34, r: 6, b: 26, l: 38};
+  const W = fig.clientWidth, H = fig.clientHeight, m = {t: 36, r: 6, b: 26, l: 38};
   const rows = DATA.weekly, n = rows.length, maxV = Math.max(...rows.map((r) => r[1]));
   const top = Math.ceil(maxV / 100) * 100, iw = W - m.l - m.r, ih = H - m.t - m.b;
   const bw = iw / n, gap = bw * .26, y = (v) => m.t + ih - v / top * ih;
   const best = rows.reduce((b, r) => r[1] > b[1] ? r : b, rows[0]);
   const every = W < 420 ? 3 : W < 640 ? 2 : 1;
-  let s = '';
-  for (let v = 0; v <= top; v += top / 4) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/><text x="${m.l - 6}" y="${y(v)}" dy=".32em" text-anchor="end">${fi.format(v)}</text>`;
+  let s = '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E31B3F"/><stop offset="1" stop-color="#8E0A1F"/></linearGradient><linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFC93C"/><stop offset="1" stop-color="#F29F05"/></linearGradient></defs>';
+  for (let v = 0; v <= top; v += top / 4) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".1"/><text x="${m.l - 6}" y="${y(v)}" dy=".32em" text-anchor="end">${fi.format(v)}</text>`;
   rows.forEach((r, i) => {
     const x = m.l + i * bw + gap / 2, w = bw - gap, isBest = r === best;
-    s += `<rect data-i="${i}" x="${x}" y="${y(r[1])}" width="${w}" height="${m.t + ih - y(r[1])}" rx="6" fill="${isBest ? '#F29F05' : 'var(--red)'}" style="transform-origin:${x}px ${m.t + ih}px;${motion && !drawn ? `animation:grow .7s ${i * 40}ms ease-out both` : ''}"/>`;
-    if (W >= 400) s += `<text x="${x + w / 2}" y="${y(r[1]) - 6}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${fi.format(r[1])}</text>`;
-    if ((n - 1 - i) % every === 0) s += `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${dShort.format(new Date(r[0] + 'T00:00:00Z'))}</text>`;
-    if (isBest) s += `<text x="${x + w / 2}" y="${y(r[1]) - (W >= 400 ? 24 : 8)}" text-anchor="middle" style="font-size:16px">🏆</text>`;
+    s += `<rect data-i="${i}" x="${x}" y="${y(r[1])}" width="${w}" height="${m.t + ih - y(r[1])}" rx="7" fill="url(#${isBest ? 'gb' : 'g'})" style="transform-origin:${x}px ${m.t + ih}px;${motion && !drawn ? `animation:grow .7s ${i * 40}ms ease-out both` : ''}"/>`;
+    if (W >= 400) s += `<text x="${x + w / 2}" y="${y(r[1]) - 6}" text-anchor="middle" style="font-weight:800;fill:var(--ink)">${fi.format(r[1])}</text>`;
+    if ((n - 1 - i) % every === 0) s += `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${dShort.format(asDate(r[0]))}</text>`;
+    if (isBest) s += `<text x="${x + w / 2}" y="${y(r[1]) - (W >= 400 ? 24 : 8)}" text-anchor="middle" style="font-size:17px">🏆</text>`;
   });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = '<style>@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}</style>' + s;
@@ -316,7 +459,7 @@ const ro = new ResizeObserver(draw); ro.observe(fig);
 svg.addEventListener('pointermove', (ev) => {
   const i = ev.target.dataset && ev.target.dataset.i; if (i == null) { tip.hidden = true; return; }
   const r = DATA.weekly[i]; tip.hidden = false;
-  tip.textContent = 'Week of ' + dShort.format(new Date(r[0] + 'T00:00:00Z')) + ': ' + fi.format(r[1]) + ' new follows';
+  tip.textContent = 'Week of ' + dShort.format(asDate(r[0])) + ': ' + fi.format(r[1]) + ' new follows';
   const b = fig.getBoundingClientRect(), tw = tip.offsetWidth;
   tip.style.left = Math.min(Math.max(0, ev.clientX - b.left - tw / 2), b.width - tw) + 'px';
   tip.style.top = Math.max(0, ev.clientY - b.top - 46) + 'px';
@@ -326,12 +469,10 @@ svg.addEventListener('pointerleave', () => { tip.hidden = true; });
 // hall of fame
 const medals = ['🥇', '🥈', '🥉', '4', '5'];
 DATA.top.forEach((p, i) => {
-  const c = document.createElement('div'); c.className = 'post';
-  const add = (cls, txt, tag) => { const e = document.createElement(tag || 'div'); e.className = cls; e.textContent = txt; c.appendChild(e); return e; };
-  add('r', medals[i]); add('f', '+' + fi.format(p.follows)); add('fl', 'new followers · ' + fi.format(p.reach) + ' reached');
-  add('cap', p.cap); add('meta', dShort.format(new Date(p.date + 'T00:00:00Z')) + ' · ' + p.type + ' · ' + p.topic);
-  const a = add('open', (p.type === 'Reel' ? 'Watch the Reel ↗' : 'View the post ↗'), 'a');
-  a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
+  const c = el('div', 'post');
+  c.append(el('div', 'r', medals[i]), el('div', 'f', '+' + fi.format(p.follows)), el('div', 'fl', 'new followers · ' + fi.format(p.reach) + ' reached'), el('div', 'cap', p.cap), el('div', 'meta', dShort.format(asDate(p.date)) + ' · ' + p.type + ' · ' + p.topic));
+  const a = el('a', 'open', p.type === 'Reel' ? 'Watch the Reel ↗' : 'View the post ↗'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
+  c.appendChild(a);
   $('hof').appendChild(c);
 });
 }
