@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Road to 9K</title>
-<meta name="claude:search" content="A follower scoreboard for a politician's Instagram and Facebook, in deep red with gold accents. It shows total followers on both platforms, a progress ring to the Instagram goal, follower age groups by platform, milestone badges with confetti, a daily target slider, weekly momentum and top Reels. Also known as a growth tracker or campaign tally board.">
+<meta name="claude:search" content="A follower scoreboard for a politician's Instagram and Facebook, in deep red with gold accents. It shows followers on each platform, a progress ring to the Instagram goal, follower age groups by platform, milestone badges with confetti, a daily target slider, weekly momentum and top Reels. Also known as a growth tracker or campaign tally board.">
 <style>
 /* VOICE: a campaign tally board, proud and upbeat
    IDEA: the count-board in a campaign office, ticking up to the goal
@@ -33,11 +33,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,syste
 @media(max-width:760px){.hin{grid-template-columns:1fr}}
 .kick{margin:0;font-size:14px;font-weight:700;opacity:.9}
 h1{margin:8px 0 0;font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
-.total{display:block;font-size:clamp(64px,11vw,124px);font-weight:900;line-height:.92;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:10px}
-.split{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:18px 0 10px;max-width:520px;background:rgba(255,255,255,.15)}
-.split i{display:block;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
-.legend b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.duo{display:flex;flex-wrap:wrap;gap:12px clamp(24px,4vw,48px);margin-top:18px}
+.duo>div{display:flex;flex-direction:column}
+.lbl{font-size:15px;font-weight:700;opacity:.92}
+.big{font-size:clamp(52px,8vw,96px);font-weight:900;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
 .goalbox{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px;backdrop-filter:blur(3px)}
 .goalbox .gt{margin:0;font-size:14px;font-weight:700;opacity:.92;text-align:center}
@@ -52,12 +51,10 @@ h1{margin:8px 0 0;font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:
   <div class="wrap hin">
     <div>
       <p class="kick">Laura Harmon · Cork South Central</p>
-      <h1>People following Laura on Instagram and Facebook</h1>
-      <span class="total" id="total">13,746</span>
-      <div class="split" aria-hidden="true"><i id="splitIg" style="background:#fff"></i><i id="splitFb" style="background:var(--gold)"></i></div>
-      <div class="legend">
-        <span><span class="dot" style="background:#fff"></span>Instagram <b id="igN">8,146</b></span>
-        <span><span class="dot" style="background:var(--gold)"></span>Facebook <b id="fbN">5,600</b></span>
+      <h1>Every follower is a step closer.</h1>
+      <div class="duo">
+        <div><span class="lbl"><span class="dot" style="background:#fff"></span>Instagram</span><span class="big" id="igN">8,146</span></div>
+        <div><span class="lbl"><span class="dot" style="background:var(--gold)"></span>Facebook</span><span class="big" id="fbN">5,600</span></div>
       </div>
     </div>
     <div class="goalbox">
@@ -87,7 +84,7 @@ h1{margin:8px 0 0;font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:
 </div>
 
 <style>
-main{display:flex;flex-direction:column;gap:20px;padding-top:22px;padding-bottom:30px}
+main{display:flex;flex-direction:column;gap:20px;padding-top:22px;padding-bottom:44px}
 .card{background:var(--card);border-radius:24px;padding:clamp(18px,2.6vw,28px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(142,10,31,.07)}
 h2{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-weight:800;text-wrap:balance}
 .sub{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:70ch}
@@ -235,8 +232,6 @@ input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:2px
 .post .cap{font-size:14px;line-height:1.4}
 .open{margin-top:auto;align-self:flex-start;padding:9px 14px;border-radius:999px;background:var(--pink);color:var(--pinkink);font-size:14px;font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 .open:hover,.open:focus-visible{filter:brightness(.96);outline:2px solid var(--pinkink)}
-footer{color:var(--muted);font-size:13px;padding-bottom:36px}
-footer p{max-width:80ch;margin:0}
 </style>
   <section class="card">
     <h2>Instagram momentum</h2>
@@ -250,9 +245,6 @@ footer p{max-width:80ch;margin:0}
     <div class="hof" id="hof"></div>
   </section>
 </main>
-<footer class="wrap">
-  <p>Instagram and Facebook totals are the profile counts on 8 December 2026. "Lately" compares the Instagram count with the one 9 days earlier, so unfollows are already taken off. "What if?" adds the daily number you pick, every day from today to the goal date. New follows, age groups, weekly figures and top posts come from Meta Business Suite exports up to 7 December 2026. This page is a snapshot, updated by hand.</p>
-</footer>
 
 <script>
 {
@@ -284,17 +276,14 @@ const $ = (id) => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 const later = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));
 
-// totals
-const total = DATA.ig + DATA.fb;
-$('splitIg').style.width = DATA.ig / total * 100 + '%';
-$('splitFb').style.width = DATA.fb / total * 100 + '%';
 const countUp = (node, to, span) => {
   if (!motion) { node.textContent = fi.format(to); return; }
   const from = to - span, t0 = performance.now();
   const tick = (t) => { const k = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - k, 3); node.textContent = fi.format(Math.round(from + span * e)); if (k < 1) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 };
-countUp($('total'), total, 900);
+countUp($('igN'), DATA.ig, 600);
+countUp($('fbN'), DATA.fb, 400);
 
 // goal maths (Instagram)
 const paceDays = day(DATA.asOf) - day(DATA.ref.date);
