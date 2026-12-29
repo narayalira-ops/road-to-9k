@@ -79,16 +79,19 @@ b,.n{font-variant-numeric:tabular-nums}
 <style>
 .tint .big3{color:var(--ink)}.tint #fig{--bar:var(--mid)}#city,#age{--bar:var(--gold)}
 .fol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:20px}
-.trio{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:20px}.trio b{display:block;font-size:28px;font-weight:800;line-height:1.1}.trio span{font-size:14px;color:var(--muted)}
 #fig{height:290px;position:relative}#fig svg{position:absolute;inset:0;width:100%;height:100%}#fig text{font:13px Figtree,system-ui,sans-serif;fill:var(--muted)}#fig .s{font-weight:800;font-size:16px;fill:var(--ink)}
+.mon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:26px clamp(24px,4vw,48px);margin-top:20px}
+.mon h4{margin:0 0 4px;font-size:18px}.mon .row{margin-top:8px}.mon .t{background:transparent}.mon .out .t i{background:var(--mid)}
+.mon p{margin-top:12px;font-size:15px}.mon p b{font-size:22px;font-weight:800}
 @media(max-width:700px){.fol{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band tint"><div class="in">
 <h2>Followers are up by 3,315 since July</h2>
 <div class="fol"><div>
 <p class="big3 n">8,372</p><p class="sub" style="margin-top:4px">followers on 29 December 2026</p>
-<div class="trio"><div><b>+539</b><span>followed, 1 to 28 Dec</span></div><div><b>−141</b><span>unfollowed, 1 to 28 Dec</span></div></div>
+
 </div><div id="fig" role="img" aria-label="Line chart: followers grew from 5,057 on 22 July to 8,372 on 29 December 2026"><svg id="ch"></svg></div></div>
+<h3 style="margin-top:clamp(28px,4vw,48px);font-size:22px">December lost about as many people as November, but far fewer joined</h3><p class="sub">People who followed and unfollowed the page each month</p><div class="mon"><div><h4>October</h4><div class="row"><div><span>Joined</span><b>626</b></div><div class="t"><i style="width:52.2%"></i></div></div><div class="row out"><div><span>Left</span><b>88</b></div><div class="t"><i style="width:7.3%"></i></div></div><p><b>14</b> left for every 100 who joined</p></div><div><h4>November</h4><div class="row"><div><span>Joined</span><b>1,199</b></div><div class="t"><i style="width:100.0%"></i></div></div><div class="row out"><div><span>Left</span><b>139</b></div><div class="t"><i style="width:11.6%"></i></div></div><p><b>12</b> left for every 100 who joined</p></div><div><h4>December, to the 28th</h4><div class="row"><div><span>Joined</span><b>539</b></div><div class="t"><i style="width:45.0%"></i></div></div><div class="row out"><div><span>Left</span><b>141</b></div><div class="t"><i style="width:11.8%"></i></div></div><p><b>26</b> left for every 100 who joined</p></div></div>
 </div></section>
 
 <section class="band"><div class="in">
