@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LH Instagram results</title>
-<meta name="claude:search" content="An Instagram results page for a senator's team, in deep red, white and gold. It opens with a ranked list of the most viewed Reels, carousels and photos, with buttons to change the period and format. Below are the topics people watch, follower growth, and who follows the account. Also known as a social media dashboard or content report.">
+<meta name="claude:search" content="An Instagram results page for a senator's team, with a deep red header and teal, charcoal and yellow charts. It opens with a ranked list of the most viewed Reels, carousels and photos, with buttons to change the period and format. Below are the topics people watch, follower growth, and who follows the account. Also known as a social media dashboard or content report.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap');
-:root{color-scheme:light dark;--red:#C8102E;--gold:#FFC93C;
---bg:light-dark(#fff,#170D0F);--ink:light-dark(#1B1B1B,#F6EEEE);--muted:light-dark(#5F5557,#BDADAF);--track:light-dark(#F3E9EA,#38252A);--bar:light-dark(#C8102E,#F0506A);--tint:light-dark(#FCF3F3,#221518);--line:light-dark(#EADCDE,#3D2A2F)}
+:root{color-scheme:light dark;--teal:#0F7C80;--mid:light-dark(#2B2833,#A39CB5);--gold:#FFC93C;
+--bg:light-dark(#fff,#17151B);--ink:light-dark(#232029,#F3F0F5);--muted:light-dark(#5E5966,#B6B0BE);--track:light-dark(#F0EDEB,#35313C);--bar:light-dark(#0F7C80,#3FB8BA);--tint:light-dark(#FBF6F2,#201D25);--line:light-dark(#E8E2DE,#38343F)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -35,8 +35,8 @@ b,.n{font-variant-numeric:tabular-nums}
 .list a{display:grid;grid-template-columns:52px minmax(0,1fr) 128px;gap:4px 16px;align-items:center;padding:14px clamp(14px,2vw,24px);color:inherit;text-decoration:none}
 .list li+li{border-top:1px solid var(--line)}
 .list a:hover{background:var(--tint)}.list a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.ico{width:52px;height:52px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center}
-.ico.C{background:#8E0A1F}.ico.P{background:var(--gold);color:#3A2600}
+.ico{width:52px;height:52px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center}
+.ico.C{background:#4A4456}.ico.P{background:var(--gold);color:#3A2600}
 .ico svg{width:26px;height:26px}
 .cap{font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{font-size:14px;color:var(--muted);margin-top:2px}
@@ -62,7 +62,7 @@ b,.n{font-variant-numeric:tabular-nums}
 .row .t{height:14px}
 .big3{font-size:clamp(54px,8vw,84px);line-height:.95;font-weight:800;color:var(--bar);letter-spacing:-.02em}
 .stack3{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:18px 0 14px;gap:2px}
-.stack3 i:nth-child(1){background:var(--bar)}.stack3 i:nth-child(2){background:light-dark(#8E0A1F,#A8455A)}.stack3 i:nth-child(3){background:var(--gold)}
+.stack3 i:nth-child(1){background:var(--bar)}.stack3 i:nth-child(2){background:var(--mid)}.stack3 i:nth-child(3){background:var(--gold)}
 .key{display:grid;gap:8px}.key div{display:flex;gap:10px;align-items:baseline}.key i{width:12px;height:12px;border-radius:3px;flex:none}
 </style>
 <section class="band"><div class="in">
@@ -72,11 +72,12 @@ b,.n{font-variant-numeric:tabular-nums}
 <div><h3>Reels bring the new followers</h3><p class="sub">Followers gained from posts, by format, 2026</p>
 <p class="big3 n" style="margin-top:16px">90%</p><p class="sub" style="margin-top:4px">of followers gained from posts came from Reels</p>
 <div class="stack3" role="img" aria-label="Reels 90%, carousels 9%, photos 2%"><i style="width:90%"></i><i style="width:9%"></i><i style="width:2%"></i></div>
-<div class="key"><div><i style="background:var(--bar)"></i><span>Reels: 3,495 followers from 119 posts</span></div><div><i style="background:light-dark(#8E0A1F,#A8455A)"></i><span>Carousels: 337 followers from 112 posts</span></div><div><i style="background:var(--gold)"></i><span>Photos: 63 followers from 68 posts</span></div></div>
+<div class="key"><div><i style="background:var(--bar)"></i><span>Reels: 3,495 followers from 119 posts</span></div><div><i style="background:var(--mid)"></i><span>Carousels: 337 followers from 112 posts</span></div><div><i style="background:var(--gold)"></i><span>Photos: 63 followers from 68 posts</span></div></div>
 </div></div>
 </div></section>
 
 <style>
+.tint .big3{color:var(--ink)}.tint #fig{--bar:var(--mid)}#city,#age{--bar:var(--gold)}
 .fol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:20px}
 .trio{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:20px}.trio b{display:block;font-size:28px;font-weight:800;line-height:1.1}.trio span{font-size:14px;color:var(--muted)}
 #fig{height:290px;position:relative}#fig svg{position:absolute;inset:0;width:100%;height:100%}#fig text{font:13px Figtree,system-ui,sans-serif;fill:var(--muted)}#fig .s{font-weight:800;font-size:16px;fill:var(--ink)}
