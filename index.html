@@ -3,467 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Road to 9K</title>
-<meta name="claude:search" content="A follower scoreboard for a politician's Instagram and Facebook, in deep red with gold accents. It shows followers on each platform, a progress ring to the Instagram goal, follower age groups by platform, milestone badges with confetti, a daily target slider, weekly momentum and top Reels. Also known as a growth tracker or campaign tally board.">
+<title>LH Instagram results</title>
+<meta name="claude:search" content="An Instagram results page for a senator's team, in deep red, white and gold. It opens with a ranked list of the most viewed Reels, carousels and photos, with buttons to change the period and format. Below are the topics people watch, follower growth, and who follows the account. Also known as a social media dashboard or content report.">
 <style>
-/* VOICE: a campaign tally board, proud and upbeat
-   IDEA: the count-board in a campaign office, ticking up to the goal
-   PICTURE: gold ring plus a giant outlined 9K on a red field
-   COLOUR and TYPE: Labour red dominant, gold for wins, plum support; Figtree 800 headings
-   LAYOUT: full-bleed red hero, then platform pair, audience, goal tools, momentum, top Reels */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&display=swap');
-:root{color-scheme:light dark;--red:#C8102E;--red2:#8E0A1F;--red3:#4E0511;--gold:#FFC93C;--gold2:#F29F05;--plum:#6B2A3A;--green:#1E9E57;
-  --bg:light-dark(#F6F1F0,#120A0C);--card:light-dark(#fff,#1F1416);--ink:light-dark(#1B1416,#F6EDEE);--muted:light-dark(#6E6266,#BBA9AD);
-  --soft:light-dark(#FAF5F4,#2A1B1F);--track:light-dark(#F1EAE9,#3A282C);--hitbg:light-dark(#E8F6EE,#11301F);--missbg:light-dark(#FFF0F2,#38161D);
-  --pink:light-dark(#FDE7EB,#4A1E27);--pinkink:light-dark(#8E0A1F,#FFC9D2);--men:light-dark(#6B2A3A,#E7A3B2)}
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap');
+:root{color-scheme:light dark;--red:#C8102E;--gold:#FFC93C;
+--bg:light-dark(#fff,#170D0F);--ink:light-dark(#1B1B1B,#F6EEEE);--muted:light-dark(#5F5557,#BDADAF);--track:light-dark(#F3E9EA,#38252A);--bar:light-dark(#C8102E,#F0506A);--tint:light-dark(#FCF3F3,#221518);--line:light-dark(#EADCDE,#3D2A2F)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(3vw,14px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1120px;margin:0 auto}
+.tint{background:var(--tint)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.6vw,48px);line-height:1.06;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.12;font-weight:800;text-wrap:balance}h3{font-size:18px}
+.sub{color:var(--muted);margin-top:6px;max-width:66ch}
+b,.n{font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,56px);margin-top:26px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
 <style>
-.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(110% 130% at 0% 0%,#E31B3F 0%,var(--red) 38%,var(--red2) 72%,var(--red3) 100%);padding:clamp(26px,4vw,48px) 0 clamp(70px,8vw,96px)}
-.wm{position:absolute;right:-2vw;bottom:-6vw;font-size:clamp(200px,34vw,460px);font-weight:900;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.14);pointer-events:none;user-select:none}
-#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-.hin{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
-@media(max-width:760px){.hin{grid-template-columns:1fr}}
-.kick{margin:0;font-size:14px;font-weight:700;opacity:.9}
-h1{margin:8px 0 0;font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;text-wrap:balance}
-.duo{display:flex;flex-wrap:wrap;gap:12px clamp(24px,4vw,48px);margin-top:18px}
-.duo>div{display:flex;flex-direction:column}
-.lbl{font-size:15px;font-weight:700;opacity:.92}
-.big{font-size:clamp(52px,8vw,96px);font-weight:900;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.goalbox{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:26px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:10px;backdrop-filter:blur(3px)}
-.goalbox .gt{margin:0;font-size:14px;font-weight:700;opacity:.92;text-align:center}
-.ring{width:min(210px,58vw);aspect-ratio:1}
-.ring svg{width:100%;height:100%}
-.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:14px;background:#fff;color:var(--red)}
-.pill.ok{background:var(--green);color:#fff}
+.top{background:linear-gradient(160deg,#C8102E,#8E0A1F);color:#fff}
+.top .who{font-weight:600;margin-bottom:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 28px;margin:22px 0 14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#8E0A1F;border-color:#fff}
+.seg button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.list{list-style:none;margin:0;padding:0;background:var(--bg);color:var(--ink);border-radius:18px;overflow:hidden}
+.list a{display:grid;grid-template-columns:52px minmax(0,1fr) 128px;gap:4px 16px;align-items:center;padding:14px clamp(14px,2vw,24px);color:inherit;text-decoration:none}
+.list li+li{border-top:1px solid var(--line)}
+.list a:hover{background:var(--tint)}.list a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.ico{width:52px;height:52px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center}
+.ico.C{background:#8E0A1F}.ico.P{background:var(--gold);color:#3A2600}
+.ico svg{width:26px;height:26px}
+.cap{font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:14px;color:var(--muted);margin-top:2px}
+.v{text-align:right;line-height:1.15}.v b{font-size:25px;font-weight:800}.v span{display:block;font-size:14px;color:var(--muted)}
+.t{grid-column:2/4;height:8px;border-radius:9px;background:var(--track);overflow:hidden}.t i{display:block;height:100%;border-radius:9px;background:var(--bar)}
+.note{font-size:14px;margin-top:12px}
+@media(max-width:560px){.list a{grid-template-columns:44px minmax(0,1fr);gap:6px 12px}.ico{width:44px;height:44px}.v{grid-column:2;text-align:left;display:flex;gap:10px;align-items:baseline}.v b{font-size:22px}.t{grid-column:1/3}.seg button{padding:0 13px}}
 </style>
-<section class="hero">
-  <canvas id="confetti" aria-hidden="true"></canvas>
-  <div class="wm" aria-hidden="true">9K</div>
-  <div class="wrap hin">
-    <div>
-      <p class="kick">Laura Harmon · Cork South Central</p>
-      <h1>Every follower is a step closer.</h1>
-      <div class="duo">
-        <div><span class="lbl"><span class="dot" style="background:#fff"></span>Instagram</span><span class="big" id="igN">8,146</span></div>
-        <div><span class="lbl"><span class="dot" style="background:var(--gold)"></span>Facebook</span><span class="big" id="fbN">5,600</span></div>
-      </div>
-    </div>
-    <div class="goalbox">
-      <p class="gt">Instagram goal: <span id="goalTxt">9,000 by 31 December</span></p>
-      <div class="ring" id="ring" role="img" aria-label="Progress ring towards the Instagram follower goal"></div>
-      <span class="pill" id="status">—</span>
-    </div>
-  </div>
-</section>
-
-<style>
-.chips{position:relative;z-index:3;margin-top:calc(-1 * clamp(44px,5vw,60px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media(max-width:700px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.chip{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(78,5,17,.14)}
-.chip b{display:block;font-size:clamp(28px,4vw,38px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--red)}
-.chip span{font-size:14px;color:var(--muted)}
-.asof{margin:10px 2px 0;font-size:13px;color:var(--muted)}
-</style>
-<div class="wrap">
-  <div class="chips">
-    <div class="chip"><b id="daysLeft">—</b><span>days left</span></div>
-    <div class="chip"><b id="remaining">—</b><span>Instagram followers to go</span></div>
-    <div class="chip"><b id="needed">—</b><span>new a day needed</span></div>
-    <div class="chip"><b id="pace">—</b><span>new a day lately</span></div>
-  </div>
-  <p class="asof" id="asof">Follower counts from 8 December 2026.</p>
+<section class="band top"><div class="in">
+<p class="who">@lauraharmoncork</p>
+<h1>Instagram overview</h1>
+<p style="margin-top:10px;max-width:66ch">The most viewed posts, what works, and who follows the page. Data to 28 December 2026.</p>
+<div class="ctl">
+<div class="seg" id="per" role="group" aria-label="Period"><button data-v="30">30 days</button><button data-v="90">90 days</button><button data-v="y">All 2026</button></div>
+<div class="seg" id="fmt" role="group" aria-label="Format"><button data-v="RCP">All posts</button><button data-v="R">Reels</button><button data-v="C">Carousels</button><button data-v="P">Photos</button></div>
 </div>
+<ol class="list" id="list"></ol>
+<p class="note" id="cnt" aria-live="polite"></p>
+</div></section>
 
 <style>
-main{display:flex;flex-direction:column;gap:20px;padding-top:22px;padding-bottom:44px}
-.card{background:var(--card);border-radius:24px;padding:clamp(18px,2.6vw,28px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 28px rgba(142,10,31,.07)}
-h2{margin:0;font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-weight:800;text-wrap:balance}
-.sub{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:70ch}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-.plat{position:relative;overflow:hidden}
-.plat .tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
-.plat .tag i{width:12px;height:12px;border-radius:4px;display:inline-block}
-.plat .n{margin:8px 0 2px;font-size:clamp(44px,6vw,60px);font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
-.fact{background:var(--soft);border-radius:16px;padding:12px}
-.fact b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
-.fact span{font-size:13px;color:var(--muted)}
-@media(max-width:420px){.facts{gap:6px}.fact{padding:10px 8px}.fact b{font-size:18px}}
+.row{margin-top:14px}.row div:first-child{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}
+.row .t{height:14px}
+.big3{font-size:clamp(54px,8vw,84px);line-height:.95;font-weight:800;color:var(--bar);letter-spacing:-.02em}
+.stack3{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:18px 0 14px;gap:2px}
+.stack3 i:nth-child(1){background:var(--bar)}.stack3 i:nth-child(2){background:light-dark(#8E0A1F,#A8455A)}.stack3 i:nth-child(3){background:var(--gold)}
+.key{display:grid;gap:8px}.key div{display:flex;gap:10px;align-items:baseline}.key i{width:12px;height:12px;border-radius:3px;flex:none}
 </style>
-<main class="wrap">
-  <div class="two">
-    <section class="card plat">
-      <span class="tag"><i style="background:var(--red)"></i>Instagram</span>
-      <p class="n">8,146</p>
-      <p class="sub">followers on 8 December</p>
-      <div class="facts">
-        <div class="fact"><b>+1,030</b><span>new follows, last 28 days</span></div>
-        <div class="fact"><b>35–44</b><span>biggest age group (31%)</span></div>
-        <div class="fact"><b>62%</b><span>women</span></div>
-      </div>
-    </section>
-    <section class="card plat">
-      <span class="tag"><i style="background:var(--gold2)"></i>Facebook</span>
-      <p class="n">5,600</p>
-      <p class="sub">followers on 8 December</p>
-      <div class="facts">
-        <div class="fact"><b>+1,631</b><span>new follows, last 28 days</span></div>
-        <div class="fact"><b>65+</b><span>biggest age group (24%)</span></div>
-        <div class="fact"><b>64%</b><span>women</span></div>
-      </div>
-    </section>
-  </div>
+<section class="band"><div class="in">
+<h2>What works</h2>
+<div class="two">
+<div><h3>Topics people watch</h3><p class="sub">Views on a typical post, 2026</p><div id="topics"></div></div>
+<div><h3>Reels bring the new followers</h3><p class="sub">Followers gained from posts, by format, 2026</p>
+<p class="big3 n" style="margin-top:16px">90%</p><p class="sub" style="margin-top:4px">of followers gained from posts came from Reels</p>
+<div class="stack3" role="img" aria-label="Reels 90%, carousels 9%, photos 2%"><i style="width:90%"></i><i style="width:9%"></i><i style="width:2%"></i></div>
+<div class="key"><div><i style="background:var(--bar)"></i><span>Reels: 3,495 followers from 119 posts</span></div><div><i style="background:light-dark(#8E0A1F,#A8455A)"></i><span>Carousels: 337 followers from 112 posts</span></div><div><i style="background:var(--gold)"></i><span>Photos: 63 followers from 68 posts</span></div></div>
+</div></div>
+</div></section>
 
 <style>
-.tabs{display:inline-flex;flex-wrap:wrap;background:var(--track);border-radius:999px;padding:4px;margin-top:16px;gap:2px}
-.tab{border:0;background:transparent;padding:10px 16px;min-height:44px;border-radius:999px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer}
-.tab[aria-pressed=true]{background:var(--red);color:#fff}
-.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--muted)}
-.ages{margin-top:10px;display:flex;flex-direction:column;gap:10px}
-.arow{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:10px;align-items:center}
-.arow .lab{text-align:center;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
-.side{display:flex;align-items:center;gap:8px}
-.side.l{flex-direction:row-reverse}
-.abar{height:26px;border-radius:8px;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.side span{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cmp{display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 10px;align-items:center}
-.cmp .lab{font-weight:800;font-size:14px}
-.cmp .pair{display:flex;flex-direction:column;gap:4px}
-.cmp .ln{display:flex;align-items:center;gap:8px}
-.cmp .abar{height:16px;border-radius:6px}
-.insight{margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--soft);font-size:16px;max-width:none}
-.insight b{color:var(--red)}
+.fol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:20px}
+.trio{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:20px}.trio b{display:block;font-size:28px;font-weight:800;line-height:1.1}.trio span{font-size:14px;color:var(--muted)}
+#fig{height:290px;position:relative}#fig svg{position:absolute;inset:0;width:100%;height:100%}#fig text{font:13px Figtree,system-ui,sans-serif;fill:var(--muted)}#fig .s{font-weight:800;font-size:16px;fill:var(--ink)}
+@media(max-width:700px){.fol{grid-template-columns:minmax(0,1fr)}}
 </style>
-  <section class="card" id="audience">
-    <h2>Who follows Laura</h2>
-    <p class="sub">Age groups of current followers, as reported by Meta. Instagram export of 8 December, Facebook export of 26 November.</p>
-    <div class="tabs" role="group" aria-label="Choose a platform">
-      <button class="tab" type="button" data-view="ig" aria-pressed="true">Instagram</button>
-      <button class="tab" type="button" data-view="fb" aria-pressed="false">Facebook</button>
-      <button class="tab" type="button" data-view="cmp" aria-pressed="false">Compare</button>
-    </div>
-    <div class="keys" id="keys"></div>
-    <div class="ages" id="ages" role="img" aria-label="Bar chart of follower age groups"></div>
-    <p class="insight" id="insight"></p>
-  </section>
+<section class="band tint"><div class="in">
+<h2>Followers are up by 3,315 since July</h2>
+<div class="fol"><div>
+<p class="big3 n">8,372</p><p class="sub" style="margin-top:4px">followers on 29 December 2026</p>
+<div class="trio"><div><b>+539</b><span>followed, 1 to 28 Dec</span></div><div><b>−141</b><span>unfollowed, 1 to 28 Dec</span></div></div>
+</div><div id="fig" role="img" aria-label="Line chart: followers grew from 5,057 on 22 July to 8,372 on 29 December 2026"><svg id="ch"></svg></div></div>
+</div></section>
 
-<style>
-.badges{display:flex;gap:10px;overflow-x:auto;padding:16px 2px 8px;scroll-snap-type:x mandatory}
-.badge{scroll-snap-align:start;flex:0 0 104px;border:0;background:var(--soft);border-radius:18px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;color:var(--ink)}
-.badge .m{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;background:var(--track);color:var(--muted)}
-.badge .l{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
-.badge .s{font-size:13px;color:var(--muted)}
-.badge.done{cursor:pointer}
-.badge.done .m{background:linear-gradient(145deg,var(--gold),var(--gold2));color:#fff;box-shadow:0 4px 14px rgba(242,159,5,.4)}
-.badge.next{outline:2px solid var(--red)}
-.badge.next .m{background:var(--red);color:#fff;animation:pulse 1.6s ease-in-out infinite}
-.badge.goal .m{background:var(--ink);color:var(--card)}
-.badge:focus-visible{outline:3px solid var(--gold)}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,.45)}50%{box-shadow:0 0 0 10px rgba(200,16,46,0)}}
-</style>
-  <section class="card">
-    <h2>Instagram milestones</h2>
-    <p class="sub">Gold ones are unlocked. Tap one to celebrate. Next up: <b id="nextM">—</b>, only <b id="toNext">—</b> to go.</p>
-    <div class="badges" id="badges"></div>
-  </section>
+<section class="band"><div class="in">
+<h2>Who follows the page</h2>
+<p class="sub">62% are women. One in five is in Dublin, slightly more than in Cork city.</p>
+<div class="two"><div><h3>Where they live</h3><div id="city"></div></div><div><h3>How old they are</h3><div id="age"></div></div></div>
+</div></section>
 
-<style>
-.prow{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:15px;margin-top:16px}
-.track{height:26px;background:var(--track);border-radius:999px;overflow:hidden}
-.bar{height:100%;border-radius:999px;width:0;transition:width 1s ease-out}
-.pval{font-weight:900;font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
-.gap{margin:18px 0 0;font-size:16px}
-.slrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
-input[type=range]{flex:1 1 200px;accent-color:var(--red);height:44px}
-input[type=range]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.out{font-weight:700;font-size:16px;white-space:nowrap}
-.out b{font-size:34px;font-weight:900;color:var(--red);font-variant-numeric:tabular-nums}
-.res{margin-top:14px;border-radius:18px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;background:var(--missbg);transition:background .3s}
-.res.hit{background:var(--hitbg)}
-.res .k{font-size:13px;color:var(--muted)}
-.res .v{font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
-.res .v.main{color:var(--red)}.res.hit .v.main{color:var(--green)}
-.msg{margin:12px 0 0;font-weight:700;font-size:16px;color:var(--red)}.msg.hit{color:var(--green)}
-</style>
-  <div class="two">
-    <section class="card">
-      <h2>Pace check</h2>
-      <p class="sub">New Instagram followers a day, after unfollows: what the goal needs against the last <span id="paceDays">9</span> days.</p>
-      <div class="prow"><div>Needed</div><div class="track"><div class="bar" id="barNeed" style="background:var(--ink)"></div></div><div class="pval" id="valNeed">—</div></div>
-      <div class="prow"><div>Lately</div><div class="track"><div class="bar" id="barPace"></div></div><div class="pval" id="valPace">—</div></div>
-      <p class="gap" id="gapTxt"></p>
-    </section>
-    <section class="card">
-      <h2>What if?</h2>
-      <p class="sub">Pick a daily target of new Instagram followers and see where the account lands on the goal date.</p>
-      <div class="slrow">
-        <input type="range" id="sim" min="5" max="60" step="1" value="22" aria-label="New Instagram followers a day">
-        <div class="out"><b id="simVal">22</b> a day</div>
-      </div>
-      <div class="res" id="res">
-        <div><div class="k" id="kProj">On the goal date</div><div class="v main" id="vProj">—</div></div>
-        <div><div class="k">New a week</div><div class="v" id="vWeek">—</div></div>
-        <div><div class="k" id="kDiff">Short by</div><div class="v" id="vDiff">—</div></div>
-      </div>
-      <p class="msg" id="simMsg"></p>
-    </section>
-  </div>
-
-<style>
-.fig{position:relative;height:270px;margin-top:12px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{fill:var(--muted);font-size:12px;font-family:inherit}
-.tt{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--track);box-shadow:0 6px 18px rgba(0,0,0,.15);border-radius:12px;padding:8px 10px;font-size:13px;white-space:nowrap}
-.hof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px;margin-top:16px}
-.post{border-radius:20px;padding:16px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
-.post .r{font-size:28px;line-height:1}
-.post .f{font-size:32px;font-weight:900;color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
-.post .fl,.post .meta{font-size:13px;color:var(--muted)}
-.post .cap{font-size:14px;line-height:1.4}
-.open{margin-top:auto;align-self:flex-start;padding:9px 14px;border-radius:999px;background:var(--pink);color:var(--pinkink);font-size:14px;font-weight:700;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-.open:hover,.open:focus-visible{filter:brightness(.96);outline:2px solid var(--pinkink)}
-</style>
-  <section class="card">
-    <h2>Instagram momentum</h2>
-    <p class="sub">New Instagram follows each week (before unfollows), last 12 full weeks. The trophy marks the best week.</p>
-    <div class="fig" id="fig" role="img" aria-label="Bar chart of new Instagram follows per week for the last 12 weeks"><svg id="chart"></svg></div>
-  </section>
-
-  <section class="card">
-    <h2>Hall of fame</h2>
-    <p class="sub">The Instagram posts that brought the most followers in the 60 days to 6 December.</p>
-    <div class="hof" id="hof"></div>
-  </section>
-</main>
+<footer class="band tint" style="font-size:14px;color:var(--muted);padding-block:24px"><div class="in"><p style="max-width:80ch">Source: Meta Business Suite. Follower count, audience and posts since 20 December were read on 29 December 2026; older posts keep the totals from earlier readings, so they may have a few more views today. Views count plays and repeat views, on Instagram only. Lists cover posts on Laura's own account up to 28 December. A typical post is the median, and only topics with 15 or more posts are shown. Cork area adds Cork city, Ballincollig, Ovens, Carrigaline, Midleton and Glanmire.</p></div></footer>
 
 <script>
 {
-const DATA = {
-  asOf: '2026-12-08', ig: 8146, fb: 5600, ref: {date: '2026-11-29', followers: 7951},
-  goals: [{target: 9000, date: '2026-12-31'}, {target: 10000, date: '2027-01-31'}, {target: 15000, date: '2027-02-28'}],
-  ages: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'],
-  igAge: {w: [2.9, 11.9, 18.8, 15.3, 8.3, 5.1], m: [3.5, 10.3, 11.9, 5.8, 3.7, 2.5]},
-  fbAge: {w: [0.2, 7.6, 13, 14.6, 13.5, 15.5], m: [0.3, 6.5, 9.3, 5.7, 5.8, 8]},
-  weekly: [['2026-09-14',179],['2026-09-21',132],['2026-09-28',97],['2026-10-05',193],['2026-10-12',81],['2026-10-19',42],['2026-10-26',237],['2026-11-02',325],['2026-11-09',138],['2026-11-16',227],['2026-11-23',476],['2026-11-30',189]],
-  top: [
-    {date:'2026-11-22',type:'Reel',cap:'We need answers! How could the HSE boss not have heard the meeting recording when it wa…',reach:56222,follows:256,topic:'Health',link:'https://www.instagram.com/reel/DgDX-fVomW7/'},
-    {date:'2026-10-28',type:'Reel',cap:'Cork people and patients deserve better! The Government launched the CUH surgical hub b…',reach:38055,follows:209,topic:'Health',link:'https://www.instagram.com/reel/DfDN8bxIZNs/'},
-    {date:'2026-11-07',type:'Reel',cap:'Who is lying and what is the truth? Last week I said the way Jennifer Kearney CUH CEO i…',reach:30559,follows:174,topic:'Health',link:'https://www.instagram.com/reel/Dfcapn8oMJn/'},
-    {date:'2026-11-03',type:'Reel',cap:'I won’t let this go! The Government must engage with the CUH CEO and conduct an indepen…',reach:16422,follows:143,topic:'Health',link:'https://www.instagram.com/reel/DfSuDR3IUg0/'},
-    {date:'2026-10-09',type:'Reel',cap:'Animals must be protected from harm and abusers should be brought to justice. What happ…',reach:15018,follows:139,topic:'Education',link:'https://www.instagram.com/reel/DeSD2MpI44p/'}
-  ]
+const D={"posts":[["2026-12-22","R","Cork Actually ❤️🤍 A little love letter to Cork. Happy Christmas! 🎄 Special thanks to my Keira Knightley, Stu…","reel/DhQskTBofVW/",43589,30600,356,173,"Sport and Cork life"],["2026-12-03","R","Time is up! The Taoiseach needs to step in now and decide whose side he is on? Which Jennifer is he…","reel/Dgft8dwsbQK/",26724,20665,22,65,"Health"],["2026-12-13","C","A promise made over a cup of tea in Cork and a campaign that is far from over! In November 2024, during the…","p/Dg5sh5pCAf7/",25968,10739,23,2,"Education"],["2026-12-08","R","I’m on the side of patients, hospital workers, CUH and Jennifer Kearney. Cork people and people across…","reel/Dgsj2Amsass/",9442,7922,10,20,"Health"],["2026-12-05","C","World Cup Awaits 🇮🇪 Incredible atmosphere and record attendance for our girls in green! #COYGIG","p/DglBAFaiAaM/",8881,5167,6,2,"Sport and Cork life"],["2026-12-09","C","🏳️‍🌈 As Chair of the Oireachtas Rainbow Caucus, I was delighted to welcome Alliance Party Minister Andrew…","p/DgvbKOMCJuI/",8597,4616,7,12,"Women and LGBTQ+ equality"],["2026-12-20","R","I questioned the NTA on Cork bus routes in the Oireachtas Transport Committee (and received a fudge of an…","reel/DhK1mlTo1GA/",8307,6836,10,12,"Transport"],["2026-12-06","R","Disability employment rates in Ireland are 20% below the EU average. This needs to change! I had a lovely…","reel/DgnUajlsb8B/",5859,4460,13,14,"Disability and carers"],["2026-12-24","R","Wishing everyone in Cork and beyond a very happy Christmas ❤️ I know this time of year isn’t easy for…","reel/DhVBkd7oZXw/",4907,3672,25,5,"Personal"],["2026-12-27","C","Changing the law can take a collective effort ❤️💪 Offering someone a room or home in exchange for sex is now…","p/DhdhxyJiJg0/",4378,2184,22,1,"Housing"],["2026-12-23","P","A significant constitutional moment today. President Connolly has referred Section 21 of the Defence…","p/DhS2sCYotsn/",5277,3879,2,0,"Party and Oireachtas"],["2026-12-16","P","Top marks to the person who got me in our @labourparty Secret Santa 🔴⚪️ Festive facts! 🎄 #Cork","p/DhA9n23IbmO/",5273,3023,60,1,"Personal"],["2026-11-22","R","We need answers! How could the HSE boss not have heard the meeting recording when it was published in the…","reel/DgDX-fVomW7/",79552,57994,84,262,"Health"],["2026-10-28","R","Cork people and patients deserve better! The Government launched the CUH surgical hub before it was ready.…","reel/DfDN8bxIZNs/",51435,40156,289,236,"Health"],["2026-11-07","R","Who is lying and what is the truth? Last week I said the way Jennifer Kearney CUH CEO is being treated…","reel/Dfcapn8oMJn/",40748,31248,84,180,"Health"],["2026-11-26","C","A little personal reflection on my birthday and a trip down memory lane ❤️ Feeling grateful 🙏","p/DgOAmsXCGxK/",39876,20875,5,71,"Personal"],["2026-11-13","R","Many healthcare workers have contacted me to describe a culture in the HSE where they feel afraid to raise…","reel/DfsMJ7hI9WM/",31439,24956,119,121,"Health"],["2026-10-15","C","Some of the people I met on the picket line in Cork! ❤️ I met some of the nurses and midwives on strike along…","p/DehgucICJWn/",26247,15473,32,5,"Health"],["2026-10-14","C","Thank you to the workers who keep our public services running. We appreciate you and I support you. Workers…","p/DeeeyAniH-K/",9918,5190,23,3,"Cost of living and workers"],["2026-10-08","P","I am absolutely heartbroken and appalled by what happened to Felix, the beloved family cat who was stolen in…","p/DePL-GDoXQE/",29976,19204,81,21,"Animals and environment"],["2026-10-27","P","The High Court has today overturned the decision to refuse a study visa to Palestinian student Shaymaa…","p/DfAO28LIVzi/",11022,6982,28,5,"Gaza and international"],["2026-10-13","P","#COYGIG 🇮🇪 4-0 Great night out with our Seanad team @ciaraoconnorcork @ellahorgan03 and always brilliant to…","p/DecxUS4oN8H/",7802,5328,1,4,"Sport and Cork life"],["2026-09-08","R","This is deeply concerning. Mary McAleese said today that she “suspects there are people who are not entirely…","reel/DdCdixXIxgs/",157041,125290,461,356,"Women and LGBTQ+ equality"],["2026-07-05","C","Incredible win @officialcorkgaa 🔴⚪️ Well done to our Minor Footballers! Brilliant come-back 🔥 @naomhabanclg…","p/Daakva8CFRF/",24263,14635,0,5,"Sport and Cork life"],["2026-07-13","C","Save Bessborough! No building on this site. It was great to see cross-party collaboration this evening…","p/DavWKGVCEAy/",22435,15462,47,7,"Bessborough and survivors"],["2026-08-10","C","Congratulations to Captain Méabh Cahalane and the whole @corkcamogie team! An incredible homecoming event…","p/Db3tZ1lCASx/",19522,11747,5,8,"Sport and Cork life"],["2026-02-18","P","Thrilled the Bill passed this evening at second stage in the Seanad. This bill belongs to…","p/DU6eUDoDRfA/",29288,16444,44,3,"Disability and carers"],["2026-08-17","P","This is a heartbreaking story from here in Cork. For people living with Friedreich’s ataxia, time matters. It…","p/DcJC_0xIFfM/",12031,7498,17,0,"Health"],["2026-02-13","P","Sophie Cole will be on Ireland Am this Monday to discuss the Education Leave for Injuries Bill I am bringing…","p/DUtADRdiJg3/",11540,6213,13,2,"Disability and carers"],["2026-05-22","P","Happy voting day 🗳️ Galway West and Dublin Central. Ogbu #1 O’Dea #1 Vote Left Transfer Left ❤️💚💜","p/DYotvm9I-uy/",11073,7570,4,1,"Party and Oireachtas"]],"cnt":{"30":{"RCP":14,"R":8,"C":4,"P":2},"90":{"RCP":61,"R":35,"C":21,"P":5},"y":{"RCP":299,"R":119,"C":112,"P":68}},"topics":[["Health",6803,45],["Gaza and international",5807,17],["Personal",5197,16],["Sport and Cork life",5196,23],["Bessborough and survivors",3900,35],["Women and LGBTQ+ equality",3578,21],["Transport",3528,15],["Housing",3187,30],["Disability and carers",2924,22],["Community and events",2592,16],["Party and Oireachtas",2384,15],["Education",2352,16]],"log":[["2026-07-22",5057],["2026-07-30",5270],["2026-08-10",5506],["2026-08-22",5621],["2026-09-09",6000],["2026-11-04",7000],["2026-11-20",7410],["2026-11-22",7494],["2026-11-23",7660],["2026-11-26",7828],["2026-11-27",7889],["2026-11-29",7951],["2026-12-08",8146],["2026-12-20",8182],["2026-12-24",8336],["2026-12-29",8372]]};
+const $=i=>document.getElementById(i),nf=new Intl.NumberFormat('en-IE'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=s=>new Date(s+'T00:00:00Z'),df=o=>new Intl.DateTimeFormat('en-IE',{...o,timeZone:'UTC'}),dm=df({day:'numeric',month:'short'}),mo=df({month:'short'});
+const from={30:'2026-11-29',90:'2026-09-30',y:'2026-01-01'},label={30:'from 29 Nov to 28 Dec',90:'from 30 Sep to 28 Dec',y:'from 1 Jan to 28 Dec'};
+const name={R:'Reel',C:'Carousel',P:'Photo'},plural={RCP:'posts',R:'Reels',C:'carousels',P:'photos'};
+const icon={R:'<path d="M8 5v14l11-7z" fill="currentColor"/>',C:'<rect x="3" y="6" width="12" height="13" rx="2" fill="currentColor"/><path d="M18 7v11M21.5 9v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',P:'<path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 18l5-6 3 3 3-4 4 7z" fill="currentColor"/>'};
+const st={per:'90',fmt:'RCP'};
+const show=()=>{
+  for(const g of ['per','fmt'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===st[g]);
+  const r=D.posts.filter(p=>p[0]>=from[st.per]&&st.fmt.includes(p[1])).sort((a,b)=>b[4]-a[4]).slice(0,6),m=r[0][4];
+  $('list').innerHTML=r.map(p=>`<li><a href="https://www.instagram.com/${esc(p[3])}" target="_blank" rel="noopener"><span class="ico ${p[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon[p[1]]}</svg></span><span><span class="cap">${esc(p[2])}</span><span class="meta">${name[p[1]]} · ${dm.format(day(p[0]))} · ${esc(p[8])}</span></span><span class="v"><b>${nf.format(p[4])}</b><span>views</span><span>+${nf.format(p[7])} followers</span></span><span class="t"><i style="width:${p[4]/m*100}%"></i></span></a></li>`).join('');
+  const n=D.cnt[st.per][st.fmt];
+  $('cnt').textContent=(n>r.length?`Top ${r.length} of ${n} `:`All ${n} `)+plural[st.fmt]+' '+label[st.per]+', by views. Tap one to open it on Instagram.';
 };
-const motion = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-const fi = new Intl.NumberFormat('en-IE', {maximumFractionDigits: 0});
-const f1 = new Intl.NumberFormat('en-IE', {minimumFractionDigits: 1, maximumFractionDigits: 1});
-const dLong = new Intl.DateTimeFormat('en-IE', {day: 'numeric', month: 'long', timeZone: 'UTC'});
-const dShort = new Intl.DateTimeFormat('en-IE', {day: 'numeric', month: 'short', timeZone: 'UTC'});
-const day = (s) => Math.round(Date.parse(s + 'T00:00:00Z') / 864e5);
-const asDate = (s) => new Date(s + 'T00:00:00Z');
-const now = new Date();
-const today = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
-const $ = (id) => document.getElementById(id);
-const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-const later = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));
-
-const countUp = (node, to, span) => {
-  if (!motion) { node.textContent = fi.format(to); return; }
-  const from = to - span, t0 = performance.now();
-  const tick = (t) => { const k = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - k, 3); node.textContent = fi.format(Math.round(from + span * e)); if (k < 1) requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-};
-countUp($('igN'), DATA.ig, 600);
-countUp($('fbN'), DATA.fb, 400);
-
-// goal maths (Instagram)
-const paceDays = day(DATA.asOf) - day(DATA.ref.date);
-const pace = (DATA.ig - DATA.ref.followers) / paceDays;
-const goal = DATA.goals.find((g) => g.target > DATA.ig && day(g.date) >= today) || DATA.goals[DATA.goals.length - 1];
-const daysLeft = Math.max(0, day(goal.date) - today);
-const remaining = Math.max(0, goal.target - DATA.ig);
-const needed = daysLeft > 0 ? remaining / daysLeft : remaining;
-const onTrack = DATA.ig + pace * Math.max(0, day(goal.date) - day(DATA.asOf)) >= goal.target;
-$('daysLeft').textContent = fi.format(daysLeft);
-$('remaining').textContent = fi.format(remaining);
-$('needed').textContent = f1.format(needed);
-$('pace').textContent = f1.format(pace);
-$('paceDays').textContent = paceDays;
-$('goalTxt').textContent = fi.format(goal.target) + ' by ' + dLong.format(asDate(goal.date));
-$('asof').textContent = 'Follower counts from ' + dLong.format(asDate(DATA.asOf)) + ' 2026.';
-$('status').textContent = onTrack ? 'On track!' : 'Time to push the pace';
-if (onTrack) $('status').classList.add('ok');
-
-// ring
-const pct = DATA.ig / goal.target, R = 90, C = 2 * Math.PI * R;
-$('ring').innerHTML = `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="18"/><circle id="arc" cx="100" cy="100" r="${R}" fill="none" stroke="#FFC93C" stroke-width="18" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="${C}" stroke-dashoffset="${motion ? C : C * (1 - pct)}" style="transition:stroke-dashoffset 1.5s cubic-bezier(.2,.7,.2,1)"/><text x="100" y="96" text-anchor="middle" fill="#fff" font-size="40" font-weight="900" font-family="Figtree,sans-serif">${f1.format(pct * 100)}%</text><text x="100" y="122" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="14" font-family="Figtree,sans-serif">${fi.format(DATA.ig)} of ${fi.format(goal.target)}</text></svg>`;
-if (motion) later(() => { $('arc').style.strokeDashoffset = C * (1 - pct); });
-
-// confetti
-const cv = $('confetti'), ctx = cv.getContext('2d');
-let parts = [], raf = 0;
-const cols = ['#FFC93C', '#FFFFFF', '#1E9E57', '#FF6B81'];
-const frame = () => {
-  ctx.clearRect(0, 0, cv.width, cv.height);
-  parts = parts.filter((p) => p.life-- > 0);
-  for (const p of parts) { p.vy += .18; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); ctx.restore(); }
-  raf = parts.length ? requestAnimationFrame(frame) : 0;
-};
-const burst = () => {
-  if (!motion) return;
-  const b = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-  cv.width = b.width * dpr; cv.height = b.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  for (let i = 0; i < 150; i++) parts.push({x: b.width / 2, y: b.height / 3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 10 - 3, r: Math.random() * 6, vr: (Math.random() - .5) * .3, s: 6 + Math.random() * 6, c: cols[i % 4], life: 170});
-  if (!raf) raf = requestAnimationFrame(frame);
-};
-
-// audience
-const IG = 'var(--red)', FB = 'var(--gold2)';
-const views = {
-  ig: {data: DATA.igAge, insight: 'On Instagram the biggest group is <b>35–44</b> (31%), and <b>women aged 35–54</b> alone are a third of all followers.'},
-  fb: {data: DATA.fbAge, insight: 'Facebook skews older: <b>65+</b> is the biggest group (24%), and <b>63%</b> of followers are 45 or over.'},
-  cmp: {insight: 'Instagram reaches the <b>25–44</b> crowd best; Facebook is where the <b>55+</b> audience is. Together they cover every age group.'}
-};
-const keyItem = (color, label) => { const s = el('span'); const d = el('span', 'dot'); d.style.background = color; s.append(d, document.createTextNode(label)); return s; };
-const showAudience = (v) => {
-  const box = $('ages'), keys = $('keys');
-  box.replaceChildren(); keys.replaceChildren();
-  const bars = [];
-  if (v === 'cmp') {
-    keys.append(keyItem(IG, 'Instagram'), keyItem(FB, 'Facebook'));
-    const tot = (a, i) => a.w[i] + a.m[i];
-    const max = Math.max(...DATA.ages.map((_, i) => Math.max(tot(DATA.igAge, i), tot(DATA.fbAge, i))));
-    DATA.ages.forEach((age, i) => {
-      const row = el('div', 'cmp');
-      const pair = el('div', 'pair');
-      [[DATA.igAge, IG], [DATA.fbAge, FB]].forEach(([a, col]) => {
-        const ln = el('div', 'ln'), b = el('div', 'abar'); b.style.background = col; bars.push([b, tot(a, i) / max * 82]);
-        ln.append(b, el('span', null, f1.format(tot(a, i)) + '%')); pair.appendChild(ln);
-      });
-      row.append(el('div', 'lab', age), pair); box.appendChild(row);
-    });
-  } else {
-    keys.append(keyItem('var(--red)', 'Women'), keyItem('var(--men)', 'Men'));
-    const a = views[v].data, max = Math.max(...a.w, ...a.m);
-    DATA.ages.forEach((age, i) => {
-      const row = el('div', 'arow');
-      const l = el('div', 'side l'), r = el('div', 'side');
-      const bw = el('div', 'abar'); bw.style.background = 'var(--red)'; bars.push([bw, a.w[i] / max * 80]);
-      const bm = el('div', 'abar'); bm.style.background = 'var(--men)'; bars.push([bm, a.m[i] / max * 80]);
-      l.append(bw, el('span', null, f1.format(a.w[i]) + '%')); r.append(bm, el('span', null, f1.format(a.m[i]) + '%'));
-      row.append(l, el('div', 'lab', age), r); box.appendChild(row);
-    });
-  }
-  $('insight').innerHTML = views[v].insight;
-  if (motion) later(() => bars.forEach(([b, w]) => { b.style.width = w + '%'; }));
-  else bars.forEach(([b, w]) => { b.style.width = w + '%'; });
-};
-document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
-  document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
-  showAudience(t.dataset.view);
-}));
-showAudience('ig');
-
-// milestones
-const start = Math.floor(DATA.ig / 1000) * 1000;
-const marks = new Set([start - 1000, start - 500, start]);
-for (let v = start + 250; v < goal.target; v += 250) marks.add(v);
-marks.add(goal.target);
-let shownNext = false;
-const wrap = $('badges');
-[...marks].filter((v) => v > 0).sort((a, b) => a - b).forEach((v) => {
-  const done = DATA.ig >= v, next = !done && !shownNext; if (next) shownNext = true;
-  const isGoal = v === goal.target;
-  const b = el('button', 'badge' + (done ? ' done' : next ? ' next' : '') + (isGoal ? ' goal' : '')); b.type = 'button';
-  const st = done ? 'Unlocked' : next ? fi.format(v - DATA.ig) + ' to go' : isGoal ? 'The goal' : 'Locked';
-  b.append(el('div', 'm', done ? '★' : isGoal ? '🏁' : next ? '→' : '🔒'), el('div', 'l', fi.format(v)), el('div', 's', st));
-  b.setAttribute('aria-label', fi.format(v) + ' followers, ' + st);
-  if (done) b.addEventListener('click', burst);
-  wrap.appendChild(b);
-  if (next) { $('nextM').textContent = fi.format(v); $('toNext').textContent = fi.format(v - DATA.ig); }
-});
-const nx = wrap.querySelector('.next'); if (nx) wrap.scrollLeft = Math.max(0, nx.offsetLeft - wrap.clientWidth / 2 + 52);
-
-// pace bars
-const max = Math.max(needed, pace, 1) * 1.1, ahead = pace >= needed;
-$('valNeed').textContent = f1.format(needed); $('valPace').textContent = f1.format(pace);
-$('barPace').style.background = ahead ? 'var(--green)' : 'var(--red)'; $('valPace').style.color = ahead ? 'var(--green)' : 'var(--red)';
-later(() => { $('barNeed').style.width = needed / max * 100 + '%'; $('barPace').style.width = pace / max * 100 + '%'; });
-$('gapTxt').textContent = ahead ? 'Ahead of the pace. Keep it up!' : 'Just ' + f1.format(needed - pace) + ' more a day closes the gap. One strong day can lift the whole week.';
-
-// simulator
-const sim = $('sim');
-sim.value = String(Math.min(60, Math.max(5, Math.round(pace))));
-let wasHit = null;
-const runSim = () => {
-  const per = Number(sim.value), proj = Math.round(DATA.ig + per * daysLeft), hit = proj >= goal.target;
-  $('simVal').textContent = per;
-  $('kProj').textContent = 'Followers on ' + dShort.format(asDate(goal.date));
-  $('vProj').textContent = fi.format(proj);
-  $('vWeek').textContent = fi.format(per * 7);
-  $('kDiff').textContent = hit ? 'Above the goal by' : 'Short of the goal by';
-  $('vDiff').textContent = fi.format(Math.abs(proj - goal.target));
-  $('res').classList.toggle('hit', hit);
-  $('simMsg').textContent = hit ? 'That gets you to the goal! 🎉' : 'Not quite there yet. Nudge it up a little.';
-  $('simMsg').classList.toggle('hit', hit);
-  if (hit && wasHit === false) burst();
-  wasHit = hit;
-};
-sim.addEventListener('input', runSim); runSim();
-
-// momentum chart
-const svg = $('chart'), fig = $('fig');
-const tip = el('div', 'tt'); tip.hidden = true; fig.appendChild(tip);
-let drawn = false;
-const draw = () => {
-  const W = fig.clientWidth, H = fig.clientHeight, m = {t: 36, r: 6, b: 26, l: 38};
-  const rows = DATA.weekly, n = rows.length, maxV = Math.max(...rows.map((r) => r[1]));
-  const top = Math.ceil(maxV / 100) * 100, iw = W - m.l - m.r, ih = H - m.t - m.b;
-  const bw = iw / n, gap = bw * .26, y = (v) => m.t + ih - v / top * ih;
-  const best = rows.reduce((b, r) => r[1] > b[1] ? r : b, rows[0]);
-  const every = W < 420 ? 3 : W < 640 ? 2 : 1;
-  let s = '<defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E31B3F"/><stop offset="1" stop-color="#8E0A1F"/></linearGradient><linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFC93C"/><stop offset="1" stop-color="#F29F05"/></linearGradient></defs>';
-  for (let v = 0; v <= top; v += top / 4) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".1"/><text x="${m.l - 6}" y="${y(v)}" dy=".32em" text-anchor="end">${fi.format(v)}</text>`;
-  rows.forEach((r, i) => {
-    const x = m.l + i * bw + gap / 2, w = bw - gap, isBest = r === best;
-    s += `<rect data-i="${i}" x="${x}" y="${y(r[1])}" width="${w}" height="${m.t + ih - y(r[1])}" rx="7" fill="url(#${isBest ? 'gb' : 'g'})" style="transform-origin:${x}px ${m.t + ih}px;${motion && !drawn ? `animation:grow .7s ${i * 40}ms ease-out both` : ''}"/>`;
-    if (W >= 400) s += `<text x="${x + w / 2}" y="${y(r[1]) - 6}" text-anchor="middle" style="font-weight:800;fill:var(--ink)">${fi.format(r[1])}</text>`;
-    if ((n - 1 - i) % every === 0) s += `<text x="${x + w / 2}" y="${H - 6}" text-anchor="middle">${dShort.format(asDate(r[0]))}</text>`;
-    if (isBest) s += `<text x="${x + w / 2}" y="${y(r[1]) - (W >= 400 ? 24 : 8)}" text-anchor="middle" style="font-size:17px">🏆</text>`;
-  });
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.innerHTML = '<style>@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}</style>' + s;
-  drawn = true;
-};
-const ro = new ResizeObserver(draw); ro.observe(fig);
-svg.addEventListener('pointermove', (ev) => {
-  const i = ev.target.dataset && ev.target.dataset.i; if (i == null) { tip.hidden = true; return; }
-  const r = DATA.weekly[i]; tip.hidden = false;
-  tip.textContent = 'Week of ' + dShort.format(asDate(r[0])) + ': ' + fi.format(r[1]) + ' new follows';
-  const b = fig.getBoundingClientRect(), tw = tip.offsetWidth;
-  tip.style.left = Math.min(Math.max(0, ev.clientX - b.left - tw / 2), b.width - tw) + 'px';
-  tip.style.top = Math.max(0, ev.clientY - b.top - 46) + 'px';
-});
-svg.addEventListener('pointerleave', () => { tip.hidden = true; });
-
-// hall of fame
-const medals = ['🥇', '🥈', '🥉', '4', '5'];
-DATA.top.forEach((p, i) => {
-  const c = el('div', 'post');
-  c.append(el('div', 'r', medals[i]), el('div', 'f', '+' + fi.format(p.follows)), el('div', 'fl', 'new followers · ' + fi.format(p.reach) + ' reached'), el('div', 'cap', p.cap), el('div', 'meta', dShort.format(asDate(p.date)) + ' · ' + p.type + ' · ' + p.topic));
-  const a = el('a', 'open', p.type === 'Reel' ? 'Watch the Reel ↗' : 'View the post ↗'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
-  c.appendChild(a);
-  $('hof').appendChild(c);
-});
+for(const g of ['per','fmt'])$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(b){st[g]=b.dataset.v;show()}});
+show();
+const bars=(id,a,f)=>{const m=Math.max(...a.map(x=>x[1]));$(id).innerHTML=a.map(x=>`<div class="row"><div><span>${esc(x[0])}</span><b>${f(x[1])}</b></div><div class="t"><i style="width:${x[1]/m*100}%"></i></div></div>`).join('')};
+bars('topics',D.topics,v=>nf.format(v));
+bars('city',[['Cork area',26],['Dublin',20.4],['Outside Ireland',21.2]].sort((a,b)=>b[1]-a[1]),v=>Math.round(v)+'%');
+bars('age',[['18 to 24',6.3],['25 to 34',21.7],['35 to 44',30.6],['45 to 54',21.5],['55 to 64',12.1],['65 and over',7.8]],v=>Math.round(v)+'%');
+const draw=()=>{
+  const W=$('fig').clientWidth,H=$('fig').clientHeight,L=46,R=12,T=34,B=28,t=D.log.map(x=>+day(x[0])),a=t[0],z=t[t.length-1];
+  const x=v=>L+(v-a)/(z-a)*(W-L-R),y=v=>T+(9000-v)/4000*(H-T-B);
+  let s='';for(let v=5000;v<=9000;v+=1000)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${nf.format(v)}</text>`;
+  for(let m=7;m<12;m++){const d=Date.UTC(2026,m,1);s+=`<text x="${x(d)}" y="${H-6}" text-anchor="middle">${mo.format(d)}</text>`}
+  const p=D.log.map((q,i)=>x(t[i])+','+y(q[1])).join(' '),e=D.log[D.log.length-1][1];
+  s+=`<polygon points="${L},${y(5000)} ${p} ${x(z)},${y(5000)}" fill="var(--bar)" opacity=".12"/><polyline points="${p}" fill="none" stroke="var(--bar)" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(z)}" cy="${y(e)}" r="6" fill="var(--bar)"/><text class="s" x="${W-R}" y="${y(e)-13}" text-anchor="end">${nf.format(e)}</text>`;
+  $('ch').innerHTML=s};
+const ro=new ResizeObserver(draw);ro.observe($('fig'));
 }
 </script>
 </body>
